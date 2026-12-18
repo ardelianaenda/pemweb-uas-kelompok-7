@@ -160,7 +160,56 @@
   border-radius: 12px;
 }
 
-/* Sembunyikan elemen sesuai status */
+/* =========================
+   VALIDASI FORM MENU
+========================= */
+
+.menu-form .menu-input-valid {
+  border: 2px solid #16a34a !important;
+  background-color: #f0fdf4;
+}
+
+.menu-form .menu-input-invalid {
+  border: 2px solid #dc2626 !important;
+  background-color: #fef2f2;
+}
+
+.menu-validation-message {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.menu-feedback-valid {
+  color: #15803d;
+}
+
+.menu-feedback-invalid {
+  color: #dc2626;
+}
+
+/* =========================
+   KONTROL MODAL DAN TOAST
+   BERBASIS CLASSLIST
+========================= */
+
+.menu-modal:not(.menu-modal-open) {
+  display: none;
+}
+
+.menu-modal.menu-modal-open[open] {
+  display: block;
+}
+
+.menu-toast:not(.menu-toast-visible) {
+  display: none !important;
+}
+
+/* =========================
+   KONTROL ELEMEN TERSEMBUNYI
+========================= */
+
 .menu-toast[hidden],
 .menu-notice[hidden],
 .menu-no-result[hidden],
