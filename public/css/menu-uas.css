@@ -1,0 +1,71 @@
+/* =========================
+   CUSTOM MODAL MENU
+========================= */
+
+.menu-modal {
+  position: fixed;
+  margin: auto;
+  width: min(420px, 90vw);
+  padding: 0;
+  border: none;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #2b2118;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.menu-modal::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.menu-modal-content {
+  padding: 28px;
+}
+
+.menu-modal-content h2 {
+  margin: 0 0 12px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #2b2118;
+}
+
+.menu-modal-content p {
+  margin-bottom: 20px;
+  color: #666666;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.menu-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.menu-modal-actions button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+#menuCancelDelete {
+  background: #e5e7eb;
+  color: #333333;
+}
+
+#menuCancelDelete:hover {
+  background: #d1d5db;
+}
+
+#menuConfirmDelete {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+#menuConfirmDelete:hover {
+  background: #b91c1c;
+}
