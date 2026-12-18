@@ -139,3 +139,119 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 });
+
+// VALIDASI FORM TAMBAH DAN EDIT KATEGORI
+
+document.addEventListener('DOMContentLoaded', () => {
+
+    const form = document.querySelector('#kategori-form');
+
+    if (!form) return;
+
+    const nama = form.querySelector('#nama');
+    const deskripsi = form.querySelector('#deskripsi');
+
+    const namaFeedback =
+        form.querySelector('#nama-feedback');
+
+    const deskripsiFeedback =
+        form.querySelector('#deskripsi-feedback');
+
+    if (!nama || !deskripsi || !namaFeedback || !deskripsiFeedback) {
+        return;
+    }
+
+    // Pola Regular Expression
+    const regexNama =
+        /^[\p{L}\p{N}][\p{L}\p{N} &'()-]{1,99}$/u;
+
+    const regexDeskripsi = /^[^<>]{0,500}$/u;
+
+    // Mengatur indikator visual dan pesan
+    function setFeedback(input, feedback, valid, message) {
+
+        input.classList.toggle('is-valid', valid);
+        input.classList.toggle('is-invalid', !valid);
+
+        feedback.classList.toggle('valid', valid);
+        feedback.classList.toggle('invalid', !valid);
+
+        input.setAttribute('aria-invalid', String(!valid));
+
+        // Menampilkan pesan secara aman
+        feedback.textContent = message;
+    }
+
+    // Validasi nama kategori
+    function validateNama() {
+
+        const value = nama.value.trim();
+
+        const valid =
+            value.length >= 2 &&
+            value.length <= 100 &&
+            regexNama.test(value);
+
+        setFeedback(
+            nama,
+            namaFeedback,
+            valid,
+            valid
+                ? 'Nama kategori valid.'
+                : 'Nama harus 2-100 karakter dan tidak mengandung simbol terlarang.'
+        );
+
+        return valid;
+    }
+
+    // Validasi deskripsi kategori
+    function validateDeskripsi() {
+
+        const value = deskripsi.value;
+
+        const valid =
+            value.length <= 500 &&
+            regexDeskripsi.test(value);
+
+        setFeedback(
+            deskripsi,
+            deskripsiFeedback,
+            valid,
+            valid
+                ? 'Deskripsi valid.'
+                : 'Deskripsi maksimal 500 karakter dan tidak boleh mengandung tanda kurung sudut.'
+        );
+
+        return valid;
+    }
+
+    // Validasi saat pengguna mengetik
+    nama.addEventListener('input', validateNama);
+
+    deskripsi.addEventListener(
+        'input',
+        validateDeskripsi
+    );
+
+    // Validasi sebelum form dikirim
+    form.addEventListener('submit', (event) => {
+
+        const namaValid = validateNama();
+        const deskripsiValid = validateDeskripsi();
+
+        if (!namaValid || !deskripsiValid) {
+
+            event.preventDefault();
+
+            if (!namaValid) {
+                nama.focus();
+            } else {
+                deskripsi.focus();
+            }
+        }
+    });
+
+    // Aktifkan validasi kustom JavaScript
+    form.noValidate = true;
+
+});

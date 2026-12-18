@@ -103,3 +103,26 @@
 #kategori-table tr[hidden] {
     display: none !important;
 }
+/* Validasi Formulir Real-Time */
+
+#kategori-form .is-valid {
+    border: 2px solid #16a34a !important;
+}
+
+#kategori-form .is-invalid {
+    border: 2px solid #dc2626 !important;
+}
+
+#kategori-form .validation-message {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+}
+
+#kategori-form .validation-message.valid {
+    color: #16a34a;
+}
+
+#kategori-form .validation-message.invalid {
+    color: #dc2626;
+}

@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="id">
+<link rel="stylesheet" href="/css/kategori-uas.css">
 <head>
     <%- include('../partials/head', { title: title }) %>
 </head>
@@ -51,6 +52,7 @@
                     action="/kategori/edit/<%= kategori.id %>"
                     method="POST"
                     class="category-form"
+                    id="kategori-form"
                 >
 
                     <div class="form-group">
@@ -68,6 +70,10 @@
                             maxlength="100"
                             required
                         >
+
+                        <small id="nama-feedback"
+                        class="validation-message"
+                        aria-live="polite"></small>
 
                         <small>
                             Gunakan nama kategori yang
@@ -89,6 +95,10 @@
                             maxlength="500"
                             placeholder="Tuliskan deskripsi kategori..."
                         ><%= kategori.deskripsi || '' %></textarea>
+                        
+                        <small id="deskripsi-feedback"
+                        class="validation-message"
+                        aria-live="polite"></small>
 
                         <small>
                             Opsional, maksimal 500 karakter.
@@ -123,6 +133,6 @@
     </main>
 
     <%- include('../partials/footer') %>
-
+<script src="/js/modul-kategori.js" defer></script>
 </body>
 </html>
