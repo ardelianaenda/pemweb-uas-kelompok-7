@@ -49,7 +49,6 @@
   border-radius: 8px;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s ease;
 }
 
 #menuCancelDelete {
@@ -68,4 +67,103 @@
 
 #menuConfirmDelete:hover {
   background: #b91c1c;
+}
+
+/* =========================
+   TOAST NOTIFICATION
+========================= */
+
+.menu-toast {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  max-width: min(380px, calc(100vw - 48px));
+  padding: 16px 20px;
+  background: #634a37;
+  color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  animation: menuToastIn 0.3s ease;
+}
+
+.menu-toast button {
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+#menuToastMessage {
+  overflow-wrap: anywhere;
+}
+
+@keyframes menuToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   LIVE SEARCH
+========================= */
+
+.menu-search-container {
+  margin: 24px 0;
+}
+
+.menu-search-container label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #634a37;
+}
+
+#menuSearch {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 18px;
+  border: 1px solid #d8c8b8;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #2b2118;
+  font-size: 15px;
+  outline: none;
+}
+
+#menuSearch:focus {
+  border-color: #986c4c;
+  box-shadow: 0 0 0 3px rgba(152, 108, 76, 0.15);
+}
+
+#menuSearchStatus {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #777777;
+}
+
+.menu-no-result {
+  text-align: center;
+  padding: 24px;
+  color: #777777;
+  background: #ffffff;
+  border-radius: 12px;
+}
+
+/* Sembunyikan elemen sesuai status */
+.menu-toast[hidden],
+.menu-notice[hidden],
+.menu-no-result[hidden],
+[data-menu-row][hidden] {
+  display: none !important;
 }
