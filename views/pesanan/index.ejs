@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -95,11 +94,11 @@
                     <form
                       action="/pesanan/hapus/<%= p.id %>"
                       method="POST"
-                      onsubmit="return confirm('Yakin ingin menghapus pesanan ini?')"
+                      class="form-hapus-pesanan"
                     >
                       <button
-                        type="submit"
-                        class="btn btn-danger btn-sm"
+                        type="button"
+                        class="btn btn-danger btn-sm btn-hapus-pesanan"
                       >
                         Hapus
                       </button>
@@ -114,6 +113,44 @@
     </div>
   </main>
 
+  <!-- Custom Modal Pesanan -->
+  <div
+    id="modalHapusPesanan"
+    class="pesanan-modal"
+    aria-hidden="true"
+  >
+    <div
+      class="pesanan-modal-content"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="judulModalPesanan"
+    >
+      <h2 id="judulModalPesanan">Hapus Pesanan?</h2>
+
+      <p>Apakah kamu yakin ingin menghapus pesanan ini?</p>
+
+      <div class="pesanan-modal-actions">
+        <button
+          type="button"
+          id="batalHapusPesanan"
+          class="pesanan-btn-batal"
+        >
+          Batal
+        </button>
+
+        <button
+          type="button"
+          id="konfirmasiHapusPesanan"
+          class="pesanan-btn-konfirmasi"
+        >
+          Ya, Hapus
+        </button>
+      </div>
+    </div>
+  </div>
+
   <%- include('../partials/footer') %>
+
+  <script src="/js/modul-pesanan.js" defer></script>
 </body>
 </html>
