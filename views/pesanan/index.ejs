@@ -20,11 +20,34 @@
       </a>
     </div>
 
+    <!-- Toast Notification -->
     <% if (pesan) { %>
-      <div class="pesanan-alert" role="status">
-        <%= pesan %>
+      <div id="pesananToast" class="pesanan-toast" role="status">
+        <span><%= pesan %></span>
+        <button
+          type="button"
+          id="tutupToastPesanan"
+          aria-label="Tutup notifikasi"
+        >
+          &times;
+        </button>
       </div>
     <% } %>
+
+    <!-- Live Search -->
+    <div class="pesanan-search">
+      <input
+        type="search"
+        id="cariPesanan"
+        placeholder="Cari pelanggan, menu, meja, atau status..."
+        autocomplete="off"
+        aria-label="Cari pesanan"
+      >
+
+      <span id="jumlahPesanan" aria-live="polite">
+        <%= pesanan.length %> pesanan
+      </span>
+    </div>
 
     <div class="table-responsive">
       <table class="pesanan-table">
@@ -51,8 +74,9 @@
               </td>
             </tr>
           <% } else { %>
+
             <% pesanan.forEach((p, index) => { %>
-              <tr>
+              <tr data-pesanan-row>
                 <td><%= index + 1 %></td>
 
                 <td><%= p.nama_pelanggan %></td>
@@ -107,13 +131,20 @@
                 </td>
               </tr>
             <% }) %>
+
+            <tr id="pesananTidakDitemukan" hidden>
+              <td colspan="10" class="text-center">
+                Pesanan tidak ditemukan.
+              </td>
+            </tr>
+
           <% } %>
         </tbody>
       </table>
     </div>
   </main>
 
-  <!-- Custom Modal Pesanan -->
+  <!-- Custom Modal -->
   <div
     id="modalHapusPesanan"
     class="pesanan-modal"

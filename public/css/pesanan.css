@@ -454,3 +454,85 @@ body {
     transform: scale(1);
   }
 }
+
+/* TOAST NOTIFICATION PESANAN */
+
+.pesanan-toast {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: #56775e;
+  color: #ffffff;
+  padding: 16px 22px;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+  font-size: 14px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-15px);
+  transition: all 0.3s ease;
+}
+
+.pesanan-toast.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.pesanan-toast button {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+
+/* LIVE SEARCH PESANAN */
+
+.pesanan-search {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.pesanan-search input {
+  width: 100%;
+  max-width: 420px;
+  padding: 12px 16px;
+  border: 1px solid #e8ded4;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #3e2c23;
+  font-size: 14px;
+  outline: none;
+}
+
+.pesanan-search input:focus {
+  border-color: #5c4033;
+  box-shadow: 0 0 0 3px rgba(92, 64, 51, 0.1);
+}
+
+#jumlahPesanan {
+  color: #5c4033;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pesanan-table tr[hidden] {
+  display: none !important;
+}
+
+#pesananTidakDitemukan td {
+  text-align: center;
+  padding: 24px;
+  color: #777777;
+}
