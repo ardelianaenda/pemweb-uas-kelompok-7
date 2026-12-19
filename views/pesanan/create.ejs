@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -30,8 +29,11 @@
       </div>
     <% } %>
 
-    <form action="/pesanan/tambah" method="POST"
-          class="pesanan-form">
+    <form
+      action="/pesanan/tambah"
+      method="POST"
+      class="pesanan-form"
+    >
 
       <div class="form-group">
         <label for="pelanggan_id">Nama Pelanggan</label>
@@ -132,8 +134,11 @@
       </div>
 
       <div class="pesanan-actions">
-        <button type="submit" class="btn btn-success"
-                <%= !siap ? 'disabled' : '' %>>
+        <button
+          type="submit"
+          class="btn btn-success"
+          <%= !siap ? 'disabled' : '' %>
+        >
           Simpan Pesanan
         </button>
 
@@ -146,26 +151,6 @@
 
   <%- include('../partials/footer') %>
 
-  <script>
-    const menuSelect = document.getElementById('menu_id');
-    const jumlahInput = document.getElementById('jumlah');
-    const subtotalText = document.getElementById('subtotal');
-
-    function hitungSubtotal() {
-      const pilihan = menuSelect.selectedOptions[0];
-      const harga = Number(pilihan?.dataset.harga || 0);
-      const jumlah = Number(jumlahInput.value || 0);
-
-      const subtotal = harga * jumlah;
-
-      subtotalText.textContent =
-        'Rp' + subtotal.toLocaleString('id-ID');
-    }
-
-    menuSelect.addEventListener('change', hitungSubtotal);
-    jumlahInput.addEventListener('input', hitungSubtotal);
-
-    hitungSubtotal();
-  </script>
+  <script src="/js/modul-pesanan-form.js" defer></script>
 </body>
 </html>
