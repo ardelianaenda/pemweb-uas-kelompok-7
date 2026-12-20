@@ -4,6 +4,7 @@
 <head>
   <%- include('../partials/head') %>
   <link rel="stylesheet" href="/css/pelanggan.css">
+  <link rel="stylesheet" href="/css/pelanggan-uas.css">
 </head>
 
 <body class="pelanggan-page">
@@ -11,7 +12,6 @@
   <%- include('../partials/navbar') %>
 
   <main class="pelanggan-main">
-
     <div class="pelanggan-card pelanggan-form">
 
       <h1 class="pelanggan-judul">Edit Pelanggan</h1>
@@ -26,7 +26,9 @@
         </div>
       <% } %>
 
-      <form action="/pelanggan/edit/<%= pelanggan.id %>" method="POST">
+      <form id="formPelanggan"
+            action="/pelanggan/edit/<%= pelanggan.id %>"
+            method="POST">
 
         <div class="form-group">
           <label for="nama">Nama Pelanggan</label>
@@ -37,8 +39,13 @@
             name="nama"
             value="<%= pelanggan.nama %>"
             maxlength="100"
+            aria-describedby="feedbackNama"
             required
           >
+
+          <small id="feedbackNama"
+                 class="pelanggan-feedback"
+                 aria-live="polite"></small>
         </div>
 
         <div class="form-group">
@@ -51,8 +58,13 @@
             value="<%= pelanggan.no_hp %>"
             pattern="08[0-9]{8,13}"
             maxlength="15"
+            aria-describedby="feedbackHp"
             required
           >
+
+          <small id="feedbackHp"
+                 class="pelanggan-feedback"
+                 aria-live="polite"></small>
         </div>
 
         <div class="form-actions">
@@ -63,9 +75,8 @@
             Simpan Perubahan
           </button>
 
-          <a
-            href="/pelanggan"
-            class="pelanggan-btn pelanggan-btn-secondary">
+          <a href="/pelanggan"
+             class="pelanggan-btn pelanggan-btn-secondary">
             Kembali
           </a>
 
@@ -74,10 +85,11 @@
       </form>
 
     </div>
-
   </main>
 
   <%- include('../partials/footer') %>
+
+  <script src="/js/modul-pelanggan.js" defer></script>
 
 </body>
 </html>
