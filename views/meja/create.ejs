@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -6,6 +5,7 @@
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/meja.css">
 </head>
+
 <body class="management-page meja-screen">
 
   <%- include('../partials/navbar') %>
@@ -19,59 +19,89 @@
           <h1>Tambah Meja</h1>
           <p>Tambahkan meja baru ke sistem cafe.</p>
         </div>
+
         <a href="/meja" class="meja-btn meja-btn-back">
           Kembali
         </a>
       </div>
 
       <% if (pesan) { %>
-        <div class="meja-alert" role="alert">
-          <%= pesan %>
+        <div id="mejaToast" class="meja-toast" role="status">
+          <span><%= pesan %></span>
+          <button type="button" data-meja-action="tutup-toast"
+                  aria-label="Tutup notifikasi">
+            &times;
+          </button>
         </div>
       <% } %>
 
       <section class="meja-form-card">
         <h2>Form Tambah Meja</h2>
 
-        <form action="/meja/tambah" method="POST">
+        <form id="formMeja" action="/meja/tambah" method="POST">
 
           <div class="meja-form-group">
             <label for="nomor_meja">Nomor Meja</label>
-            <input type="text"
-                   id="nomor_meja"
-                   name="nomor_meja"
-                   placeholder="Contoh: M04"
-                   maxlength="20"
-                   required>
+
+            <input
+              type="text"
+              id="nomor_meja"
+              name="nomor_meja"
+              placeholder="Contoh: M04"
+              maxlength="20"
+              aria-describedby="nomor_meja-feedback"
+              required
+            >
+
+            <small id="nomor_meja-feedback"
+                   class="meja-feedback"
+                   aria-live="polite"></small>
           </div>
 
           <div class="meja-form-group">
             <label for="kapasitas">Kapasitas Meja</label>
-            <input type="number"
-                   id="kapasitas"
-                   name="kapasitas"
-                   min="1"
-                   placeholder="Contoh: 4"
-                   required>
+
+            <input
+              type="number"
+              id="kapasitas"
+              name="kapasitas"
+              min="1"
+              step="1"
+              placeholder="Contoh: 4"
+              aria-describedby="kapasitas-feedback"
+              required
+            >
+
+            <small id="kapasitas-feedback"
+                   class="meja-feedback"
+                   aria-live="polite"></small>
           </div>
 
           <div class="meja-form-group">
             <label for="status">Status Meja</label>
-            <select name="status" id="status" required>
-                <option value="tersedia">Tersedia</option>
-                <option value="terisi">Terisi</option>
-                <option value="reservasi">Reservasi</option>
+
+            <select name="status" id="status"
+                    aria-describedby="status-feedback" required>
+              <option value="tersedia">Tersedia</option>
+              <option value="terisi">Terisi</option>
+              <option value="reservasi">Reservasi</option>
             </select>
+
+            <small id="status-feedback"
+                   class="meja-feedback"
+                   aria-live="polite"></small>
           </div>
 
           <div class="meja-form-actions">
             <button type="submit" class="meja-btn meja-btn-primary">
               Simpan Meja
             </button>
+
             <a href="/meja" class="meja-btn meja-btn-back">
               Batal
             </a>
           </div>
+
         </form>
       </section>
 
@@ -79,6 +109,8 @@
   </main>
 
   <%- include('../partials/footer') %>
+
+  <script src="/js/modul-meja.js" defer></script>
 
 </body>
 </html>
