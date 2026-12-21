@@ -31,21 +31,46 @@
   display: none !important;
 }
 
-/* CUSTOM MODAL */
+/* CUSTOM MODAL BERBASIS CLASSLIST */
 
-.pelanggan-modal {
-  width: min(420px, calc(100% - 48px));
-  box-sizing: border-box;
-  border: none;
-  border-radius: 16px;
-  padding: 28px;
-  color: #292524;
-  background: #ffffff;
-  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+.pelanggan-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+
+  display: none;
+  justify-content: center;
+  align-items: center;
+
+  background: rgba(0, 0, 0, 0.5);
+  padding: 20px;
 }
 
-.pelanggan-modal::backdrop {
-  background: rgba(0, 0, 0, 0.5);
+/* Modal aktif ketika class active ditambahkan */
+
+.pelanggan-modal-overlay.active {
+  display: flex;
+}
+
+/* Mencegah halaman bergulir saat modal terbuka */
+
+body.pelanggan-modal-open {
+  overflow: hidden;
+}
+
+.pelanggan-modal {
+  width: 100%;
+  max-width: 420px;
+  box-sizing: border-box;
+
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 28px;
+
+  color: #292524;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+
+  animation: pelangganModalMasuk 0.2s ease;
 }
 
 .pelanggan-modal h2 {
@@ -63,6 +88,18 @@
   display: flex;
   justify-content: flex-end;
   gap: 10px;
+}
+
+@keyframes pelangganModalMasuk {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 /* TOAST NOTIFICATION */

@@ -126,10 +126,18 @@
     </div>
   </main>
 
-  <!-- CUSTOM MODAL -->
-  <dialog id="modalHapusPelanggan" class="pelanggan-modal">
+<!-- CUSTOM MODAL BERBASIS CLASSLIST -->
+<div id="modalHapusPelanggan"
+     class="pelanggan-modal-overlay"
+     aria-hidden="true">
 
-    <h2>Hapus Pelanggan?</h2>
+  <div class="pelanggan-modal"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="judulModalHapus"
+       aria-describedby="pesanModalHapus">
+
+    <h2 id="judulModalHapus">Hapus Pelanggan?</h2>
 
     <p id="pesanModalHapus"></p>
 
@@ -148,7 +156,9 @@
       </button>
 
     </div>
-  </dialog>
+
+  </div>
+</div>
 
   <%- include('../partials/footer') %>
 
