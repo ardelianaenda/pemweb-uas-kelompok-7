@@ -14,12 +14,15 @@ document.addEventListener('DOMContentLoaded', () => {
   // 1. EVENT DELEGATION DAN CUSTOM MODAL
   if (tableBody && modal) {
 
-    tableBody.addEventListener('click', (event) => {
+    const batalHapus = document.getElementById('batalHapus');
+    const konfirmasiHapus = document.getElementById('konfirmasiHapus');
 
-      const tombol = event.target.closest('[data-action="hapus"]');
+    let tombolAwal = null;
 
-      if (!tombol) return;
+    // Membuka modal menggunakan classList
+    const bukaModal = (tombol) => {
 
+      tombolAwal = tombol;
       formHapus = tombol.closest('form');
 
       const nama = tombol.dataset.nama;
@@ -27,33 +30,82 @@ document.addEventListener('DOMContentLoaded', () => {
       pesanModal.textContent =
         `Apakah kamu yakin ingin menghapus pelanggan "${nama}"?`;
 
-      modal.showModal();
+      modal.classList.add('active');
+      modal.setAttribute('aria-hidden', 'false');
+
+      document.body.classList.add('pelanggan-modal-open');
+
+      batalHapus.focus();
+    };
+
+    // Menutup modal menggunakan classList
+    const tutupModal = () => {
+
+      modal.classList.remove('active');
+
+      document.body.classList.remove('pelanggan-modal-open');
+
+      tombolAwal?.focus();
+      modal.setAttribute('aria-hidden', 'true');
+
+      formHapus = null;
+      tombolAwal = null;
+    };
+
+    // Event Delegation
+    tableBody.addEventListener('click', (event) => {
+
+      const tombol = event.target.closest('[data-action="hapus"]');
+
+      if (!tombol) return;
+
+      bukaModal(tombol);
     });
 
-    document.getElementById('batalHapus')
-      .addEventListener('click', () => {
-        modal.close();
-        formHapus = null;
-      });
+    // Menutup modal melalui tombol Batal
+    batalHapus.addEventListener('click', tutupModal);
 
-    document.getElementById('konfirmasiHapus')
-      .addEventListener('click', () => {
+    // Menutup modal dengan klik di luar kotak
+    modal.addEventListener('click', (event) => {
 
-        const form = formHapus;
+      if (event.target === modal) {
+        tutupModal();
+      }
+    });
 
-        modal.close();
-        formHapus = null;
+    // Menutup modal menggunakan Escape
+    document.addEventListener('keydown', (event) => {
 
-        if (form) {
-          form.requestSubmit();
+      if (!modal.classList.contains('active')) return;
+
+      if (event.key === 'Escape') {
+        tutupModal();
+      }
+
+      // Menjaga fokus keyboard di dalam modal
+      if (event.key === 'Tab') {
+        event.preventDefault();
+
+        if (document.activeElement === batalHapus) {
+          konfirmasiHapus.focus();
+        } else {
+          batalHapus.focus();
         }
-      });
+      }
+    });
 
-    modal.addEventListener('close', () => {
-      formHapus = null;
+    // Konfirmasi penghapusan data
+    konfirmasiHapus.addEventListener('click', () => {
+
+      const form = formHapus;
+
+      tutupModal();
+
+      if (form) {
+        form.requestSubmit();
+      }
     });
   }
-
   // 2. LIVE SEARCH
   const searchInput = document.getElementById('searchPelanggan');
   const noResult = document.getElementById('pelangganNoResult');
