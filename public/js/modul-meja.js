@@ -8,48 +8,99 @@ document.addEventListener("DOMContentLoaded", () => {
   const empty = document.getElementById("mejaEmpty");
 
   let selectedForm = null;
+  let previousFocus = null;
 
-  // EVENT DELEGATION DAN CUSTOM MODAL
-  document.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-meja-action]");
+  // MEMBUKA MODAL MENGGUNAKAN CLASSLIST
+  const openModal = () => {
+    if (!modal) return;
 
-    if (!button) return;
+    previousFocus = document.activeElement;
 
-    const action = button.dataset.mejaAction;
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
 
-    if (action === "hapus" && modal) {
+    modal.querySelector("[data-meja-action='batal']")?.focus();
+  };
+
+  // MENUTUP MODAL MENGGUNAKAN CLASSLIST
+  const closeModal = () => {
+    if (!modal) return;
+
+    modal.classList.remove("is-open");
+
+    selectedForm = null;
+    previousFocus?.focus();
+
+    modal.setAttribute("aria-hidden", "true");
+  };
+
+  // EVENT DELEGATION PADA INDUK TABEL
+  if (tableBody) {
+    tableBody.addEventListener("click", (event) => {
+      const button = event.target.closest(
+        "[data-meja-action='hapus']"
+      );
+
+      if (!button || !tableBody.contains(button)) return;
+
       selectedForm = button.closest("[data-form-hapus]");
 
-      const nomor = button.dataset.nomor;
+      if (!selectedForm || !modal) return;
 
       modalMessage.textContent =
-        `Apakah kamu yakin ingin menghapus meja ${nomor}?`;
+        `Apakah kamu yakin ingin menghapus meja ${button.dataset.nomor}?`;
 
-      modal.showModal();
-    }
-
-    if (action === "batal" && modal) {
-      modal.close();
-    }
-
-    if (action === "konfirmasi" && selectedForm) {
-      button.disabled = true;
-      selectedForm.submit();
-    }
-
-    if (action === "tutup-toast" && toast) {
-      toast.remove();
-    }
-  });
-
-  if (modal) {
-    modal.addEventListener("close", () => {
-      selectedForm = null;
+      openModal();
     });
   }
 
+  // TOMBOL MODAL DAN KLIK AREA LUAR
+  if (modal) {
+    modal.addEventListener("click", (event) => {
+
+      // Menutup modal ketika backdrop diklik
+      if (event.target === modal) {
+        closeModal();
+        return;
+      }
+
+      const button = event.target.closest("[data-meja-action]");
+
+      if (!button) return;
+
+      const action = button.dataset.mejaAction;
+
+      // Menutup modal melalui tombol Batal
+      if (action === "batal") {
+        closeModal();
+      }
+
+      // Konfirmasi hapus data
+      if (action === "konfirmasi" && selectedForm) {
+        button.disabled = true;
+        selectedForm.submit();
+      }
+    });
+  }
+
+  // MENUTUP MODAL MELALUI TOMBOL ESCAPE
+  document.addEventListener("keydown", (event) => {
+    if (
+      event.key === "Escape" &&
+      modal?.classList.contains("is-open")
+    ) {
+      closeModal();
+    }
+  });
+
   // TOAST NOTIFICATION
   if (toast) {
+    toast.addEventListener("click", (event) => {
+      if (event.target.closest("[data-meja-action='tutup-toast']")) {
+        toast.remove();
+      }
+    });
+
     setTimeout(() => {
       toast.remove();
     }, 4000);
@@ -90,7 +141,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // VALIDASI FORM REAL-TIME
+  // VALIDASI REGEX REAL-TIME
   const form = document.getElementById("formMeja");
 
   if (form) {
@@ -104,7 +155,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     form.noValidate = true;
 
-    // Menampilkan pesan aman tanpa innerHTML
     const showValidation = (input, valid, message) => {
       const feedback = document.getElementById(
         `${input.id}-feedback`
@@ -118,6 +168,7 @@ document.addEventListener("DOMContentLoaded", () => {
       feedback.classList.toggle("meja-text-valid", valid);
       feedback.classList.toggle("meja-text-invalid", !valid);
 
+      // ANTI-XSS MENGGUNAKAN TEXTCONTENT
       feedback.textContent = message;
 
       return valid;

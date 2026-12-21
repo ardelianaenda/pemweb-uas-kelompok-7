@@ -27,6 +27,7 @@
       <% if (pesan) { %>
         <div class="meja-toast" id="mejaToast" role="status">
           <span><%= pesan %></span>
+
           <button type="button" data-meja-action="tutup-toast"
                   aria-label="Tutup notifikasi">
             &times;
@@ -37,11 +38,13 @@
       <section class="meja-card">
         <div class="meja-card-top">
           <h2>Daftar Meja</h2>
+
           <span id="mejaTotal">
             Total: <%= daftarMeja.length %> meja
           </span>
         </div>
 
+        <!-- LIVE SEARCH -->
         <div class="meja-search-wrap">
           <input
             type="search"
@@ -65,6 +68,7 @@
             </thead>
 
             <tbody id="mejaTableBody">
+
               <% daftarMeja.forEach(function(item) { %>
                 <tr data-meja-row>
                   <td><%= item.id %></td>
@@ -79,14 +83,17 @@
 
                   <td>
                     <div class="meja-actions">
+
                       <a href="/meja/edit/<%= item.id %>"
                          class="meja-btn meja-btn-edit">
                         Edit
                       </a>
 
-                      <form action="/meja/hapus/<%= item.id %>"
-                            method="POST"
-                            data-form-hapus>
+                      <form
+                        action="/meja/hapus/<%= item.id %>"
+                        method="POST"
+                        data-form-hapus
+                      >
                         <button
                           type="button"
                           class="meja-btn meja-btn-delete"
@@ -96,6 +103,7 @@
                           Hapus
                         </button>
                       </form>
+
                     </div>
                   </td>
                 </tr>
@@ -107,6 +115,7 @@
                   Belum ada data meja.
                 </td>
               </tr>
+
             </tbody>
           </table>
         </div>
@@ -115,34 +124,43 @@
     </div>
   </main>
 
-  <!-- CUSTOM MODAL -->
-  <dialog id="mejaModal" class="meja-dialog"
-          aria-labelledby="mejaModalTitle">
+  <!-- CUSTOM MODAL BERBASIS CLASSLIST -->
+  <div id="mejaModal"
+       class="meja-modal-overlay"
+       aria-hidden="true">
 
-    <h2 id="mejaModalTitle">Hapus Meja?</h2>
+    <div class="meja-dialog"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="mejaModalTitle">
 
-    <p id="mejaModalMessage">
-      Apakah kamu yakin ingin menghapus meja ini?
-    </p>
+      <h2 id="mejaModalTitle">Hapus Meja?</h2>
 
-    <div class="meja-dialog-actions">
-      <button
-        type="button"
-        class="meja-modal-cancel"
-        data-meja-action="batal"
-      >
-        Batal
-      </button>
+      <p id="mejaModalMessage">
+        Apakah kamu yakin ingin menghapus meja ini?
+      </p>
 
-      <button
-        type="button"
-        class="meja-modal-confirm"
-        data-meja-action="konfirmasi"
-      >
-        Ya, Hapus
-      </button>
+      <div class="meja-dialog-actions">
+
+        <button
+          type="button"
+          class="meja-modal-cancel"
+          data-meja-action="batal"
+        >
+          Batal
+        </button>
+
+        <button
+          type="button"
+          class="meja-modal-confirm"
+          data-meja-action="konfirmasi"
+        >
+          Ya, Hapus
+        </button>
+
+      </div>
     </div>
-  </dialog>
+  </div>
 
   <%- include('../partials/footer') %>
 
