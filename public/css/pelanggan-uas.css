@@ -1,0 +1,145 @@
+
+/* LIVE SEARCH */
+
+.pelanggan-search-wrap {
+  margin: 20px 0;
+}
+
+.pelanggan-search-wrap label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.pelanggan-search {
+  width: 100%;
+  max-width: 400px;
+  box-sizing: border-box;
+  padding: 12px 16px;
+  border: 1px solid #d6d3d1;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+}
+
+.pelanggan-search:focus {
+  border-color: #92400e;
+  box-shadow: 0 0 0 3px rgba(146, 64, 14, 0.12);
+}
+
+.pelanggan-table tr[hidden] {
+  display: none !important;
+}
+
+/* CUSTOM MODAL */
+
+.pelanggan-modal {
+  width: min(420px, calc(100% - 48px));
+  box-sizing: border-box;
+  border: none;
+  border-radius: 16px;
+  padding: 28px;
+  color: #292524;
+  background: #ffffff;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+}
+
+.pelanggan-modal::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.pelanggan-modal h2 {
+  margin: 0 0 12px;
+  font-size: 23px;
+}
+
+.pelanggan-modal p {
+  margin-bottom: 24px;
+  color: #57534e;
+  line-height: 1.6;
+}
+
+.pelanggan-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* TOAST NOTIFICATION */
+
+.pelanggan-toast {
+  position: fixed;
+  top: 90px;
+  right: 20px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  max-width: calc(100% - 40px);
+  box-sizing: border-box;
+  padding: 16px 20px;
+  border-radius: 10px;
+  color: white;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+  animation: pelangganSlideIn 0.3s ease;
+}
+
+.toast-success {
+  background: #15803d;
+}
+
+.toast-error {
+  background: #b91c1c;
+}
+
+.pelanggan-toast button {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+@keyframes pelangganSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+
+/* VALIDASI REGEX REAL-TIME */
+
+.pelanggan-form input.pelanggan-valid {
+  border: 1.5px solid #15803d;
+  background-color: #f0fdf4;
+}
+
+.pelanggan-form input.pelanggan-invalid {
+  border: 1.5px solid #dc2626;
+  background-color: #fef2f2;
+}
+
+.pelanggan-feedback {
+  display: block;
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.feedback-valid {
+  color: #15803d;
+}
+
+.feedback-invalid {
+  color: #dc2626;
+}
+
+.pelanggan-form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
