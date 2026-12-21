@@ -144,114 +144,182 @@ document.addEventListener('DOMContentLoaded', () => {
 
 document.addEventListener('DOMContentLoaded', () => {
 
-    const form = document.querySelector('#kategori-form');
+    const tbody = document.querySelector('#kategori-tbody');
+    const modal = document.querySelector('#kategori-modal');
+    const modalMessage = document.querySelector('#kategori-modal-message');
+    const searchInput = document.querySelector('#kategori-search');
+    const noResults = document.querySelector('#kategori-no-results');
+    const toast = document.querySelector('#kategori-toast');
 
-    if (!form) return;
+    if (!tbody || !modal) return;
 
-    const nama = form.querySelector('#nama');
-    const deskripsi = form.querySelector('#deskripsi');
+    const cancelButton = modal.querySelector('[data-kategori-cancel]');
+    const confirmButton = modal.querySelector('[data-kategori-confirm]');
 
-    const namaFeedback =
-        form.querySelector('#nama-feedback');
+    let selectedForm = null;
+    let previousFocus = null;
+    let toastTimer;
 
-    const deskripsiFeedback =
-        form.querySelector('#deskripsi-feedback');
+    // CUSTOM MODAL BERBASIS CLASSLIST
+    function openModal(form) {
 
-    if (!nama || !deskripsi || !namaFeedback || !deskripsiFeedback) {
-        return;
+        selectedForm = form;
+        previousFocus = document.activeElement;
+
+        modalMessage.textContent =
+            `Yakin ingin menghapus kategori "${form.dataset.nama}"?`;
+
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+
+        cancelButton.focus();
     }
 
-    // Pola Regular Expression
-    const regexNama =
-        /^[\p{L}\p{N}][\p{L}\p{N} &'()-]{1,99}$/u;
+    function closeModal() {
 
-    const regexDeskripsi = /^[^<>]{0,500}$/u;
+        modal.classList.remove('is-open');
 
-    // Mengatur indikator visual dan pesan
-    function setFeedback(input, feedback, valid, message) {
+        selectedForm = null;
 
-        input.classList.toggle('is-valid', valid);
-        input.classList.toggle('is-invalid', !valid);
+        if (previousFocus) {
+            previousFocus.focus();
+        }
 
-        feedback.classList.toggle('valid', valid);
-        feedback.classList.toggle('invalid', !valid);
-
-        input.setAttribute('aria-invalid', String(!valid));
-
-        // Menampilkan pesan secara aman
-        feedback.textContent = message;
+        modal.setAttribute('aria-hidden', 'true');
     }
 
-    // Validasi nama kategori
-    function validateNama() {
+    // EVENT DELEGATION PADA TBODY
+    tbody.addEventListener('click', (event) => {
 
-        const value = nama.value.trim();
-
-        const valid =
-            value.length >= 2 &&
-            value.length <= 100 &&
-            regexNama.test(value);
-
-        setFeedback(
-            nama,
-            namaFeedback,
-            valid,
-            valid
-                ? 'Nama kategori valid.'
-                : 'Nama harus 2-100 karakter dan tidak mengandung simbol terlarang.'
+        const button = event.target.closest(
+            '[data-kategori-delete]'
         );
 
-        return valid;
-    }
+        if (!button || !tbody.contains(button)) return;
 
-    // Validasi deskripsi kategori
-    function validateDeskripsi() {
+        const form = button.closest('.delete-form');
 
-        const value = deskripsi.value;
+        if (form) {
+            openModal(form);
+        }
+    });
 
-        const valid =
-            value.length <= 500 &&
-            regexDeskripsi.test(value);
+    // TOMBOL BATAL
+    cancelButton.addEventListener('click', closeModal);
 
-        setFeedback(
-            deskripsi,
-            deskripsiFeedback,
-            valid,
-            valid
-                ? 'Deskripsi valid.'
-                : 'Deskripsi maksimal 500 karakter dan tidak boleh mengandung tanda kurung sudut.'
-        );
+    // TOMBOL KONFIRMASI
+    confirmButton.addEventListener('click', () => {
 
-        return valid;
-    }
+        if (!selectedForm) return;
 
-    // Validasi saat pengguna mengetik
-    nama.addEventListener('input', validateNama);
+        const form = selectedForm;
 
-    deskripsi.addEventListener(
-        'input',
-        validateDeskripsi
-    );
+        closeModal();
 
-    // Validasi sebelum form dikirim
-    form.addEventListener('submit', (event) => {
+        HTMLFormElement.prototype.submit.call(form);
+    });
 
-        const namaValid = validateNama();
-        const deskripsiValid = validateDeskripsi();
+    // KLIK AREA LUAR MODAL
+    modal.addEventListener('click', (event) => {
 
-        if (!namaValid || !deskripsiValid) {
+        if (event.target === modal) {
+            closeModal();
+        }
+    });
 
+    // TOMBOL ESCAPE DAN NAVIGASI KEYBOARD
+    document.addEventListener('keydown', (event) => {
+
+        if (!modal.classList.contains('is-open')) return;
+
+        if (event.key === 'Escape') {
             event.preventDefault();
+            closeModal();
+        }
 
-            if (!namaValid) {
-                nama.focus();
-            } else {
-                deskripsi.focus();
+        if (event.key === 'Tab') {
+
+            if (event.shiftKey && document.activeElement === cancelButton) {
+                event.preventDefault();
+                confirmButton.focus();
+            } else if (!event.shiftKey && document.activeElement === confirmButton) {
+                event.preventDefault();
+                cancelButton.focus();
             }
         }
     });
 
-    // Aktifkan validasi kustom JavaScript
-    form.noValidate = true;
+    // TOAST NOTIFICATION BERBASIS CLASSLIST
+    function showToast(message, type = 'success') {
+
+        if (!toast) return;
+
+        clearTimeout(toastTimer);
+
+        toast.textContent = message;
+
+        toast.classList.remove('success', 'error');
+
+        toast.classList.add(
+            type === 'error' ? 'error' : 'success'
+        );
+
+        toast.classList.add('is-visible');
+
+        toastTimer = setTimeout(() => {
+            toast.classList.remove('is-visible');
+        }, 5000);
+    }
+
+    const feedback = document.querySelector(
+        '[data-kategori-feedback]'
+    );
+
+    if (feedback) {
+
+        showToast(
+            feedback.textContent.trim(),
+            feedback.dataset.kategoriFeedback
+        );
+
+        feedback.remove();
+    }
+
+    // LIVE SEARCH
+    if (searchInput && noResults) {
+
+        searchInput.addEventListener('input', () => {
+
+            const keyword = searchInput.value
+                .trim()
+                .toLowerCase();
+
+            const rows = tbody.querySelectorAll(
+                '[data-kategori-row]'
+            );
+
+            let visibleCount = 0;
+
+            rows.forEach((row) => {
+
+                const content = Array.from(row.cells)
+                    .slice(0, 3)
+                    .map(cell => cell.textContent)
+                    .join(' ')
+                    .toLowerCase();
+
+                const match = content.includes(keyword);
+
+                row.hidden = !match;
+
+                if (match) {
+                    visibleCount++;
+                }
+            });
+
+            noResults.hidden =
+                rows.length === 0 || visibleCount > 0;
+        });
+    }
 
 });
