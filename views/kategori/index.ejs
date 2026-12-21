@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
     <%- include('../partials/head', { title: title }) %>
+    <link rel="stylesheet" href="/css/kategori-uas.css">
 </head>
 
 <body class="management-page">
@@ -9,8 +10,8 @@
     <%- include('../partials/navbar') %>
 
     <main class="container management-main">
-
         <section class="page-shell">
+
             <p class="section-label">Sunday Cafe Management</p>
 
             <h1 class="page-title">Kategori Menu</h1>
@@ -20,86 +21,152 @@
                 yang tersedia di Sunday Cafe.
             </p>
 
-            <div class="category-list-actions">
-                <a href="/kategori/tambah"
-                class="btn-save">
-                + Tambah Kategori
-            </a>
-        </div>
-        <% if (typeof successMessage !== 'undefined' && successMessage) { %>
-            <div class="category-success" role="status">
-                <%= successMessage %>
+            <div class="kategori-toolbar">
+                <input
+                    type="search"
+                    id="kategori-search"
+                    aria-label="Cari kategori"
+                    placeholder="Cari kategori..."
+                >
+
+                <a href="/kategori/tambah" class="btn-save">
+                    + Tambah Kategori
+                </a>
             </div>
+
+            <% if (typeof successMessage !== 'undefined' && successMessage) { %>
+                <div class="category-success"
+                     data-kategori-feedback="success"
+                     role="status">
+                    <%= successMessage %>
+                </div>
             <% } %>
-        <% if (errorMessage) { %>
-            <div class="category-error" role="alert">
-                <span>⚠️</span>
-                <span><%= errorMessage %></span>
-            </div>
+
+            <% if (typeof errorMessage !== 'undefined' && errorMessage) { %>
+                <div class="category-error"
+                     data-kategori-feedback="error"
+                     role="alert">
+                    <%= errorMessage %>
+                </div>
             <% } %>
 
             <div class="table-card">
                 <div class="table-responsive">
 
-                    <table>
+                    <table id="kategori-table">
                         <thead>
                             <tr>
-                                <th>ID</th>
+                                <th>No.</th>
                                 <th>Nama Kategori</th>
                                 <th>Deskripsi</th>
                                 <th>Aksi</th>
                             </tr>
                         </thead>
 
-                        <tbody>
+                        <tbody id="kategori-tbody">
+
                             <% if (kategori.length === 0) { %>
                                 <tr>
-                                    <td colspan="3">
+                                    <td colspan="4">
                                         Belum ada kategori menu.
                                     </td>
                                 </tr>
-                            <% } else { %>
-                                <% kategori.forEach(item => { %>
-                                    <tr>
-                                        <td><%= item.id %></td>
-                                        <td><%= item.nama %></td>
-                                        <td><%= item.deskripsi || '-' %></td>
-                                        <td>
-                                            <div class="category-action-buttons">
-                                                <a
+                            <% } %>
+
+                           <% kategori.forEach((item, index) => { %>
+                                <tr data-kategori-row>
+                                    <td><%= index + 1 %></td>
+                                    <td><%= item.nama %></td>
+                                    <td><%= item.deskripsi || '-' %></td>
+
+                                    <td>
+                                        <div class="category-action-buttons">
+
+                                            <a
                                                 href="/kategori/edit/<%= item.id %>"
                                                 class="btn-edit"
-                                                >
-                                                ✎ Edit
+                                            >
+                                                Edit
                                             </a>
+
                                             <form
-                                            action="/kategori/hapus/<%= item.id %>"
-                                            method="POST"
-                                            class="delete-form"
-                                            onsubmit="return confirm('Yakin ingin menghapus kategori ini?')"
+                                                action="/kategori/hapus/<%= item.id %>"
+                                                method="POST"
+                                                class="delete-form"
+                                                data-nama="<%= item.nama %>"
                                             >
-                                            <button
-                                            type="submit"
-                                            class="btn-delete"
-                                            >
-                                            🗑 Hapus
-                                        </button>
-                                    </form>
-                                </div>
-                            </td>
+                                                <button
+                                                    type="button"
+                                                    class="btn-delete"
+                                                    data-kategori-delete
+                                                >
+                                                    Hapus
+                                                </button>
+                                            </form>
+
+                                        </div>
+                                    </td>
                                 </tr>
-                                <% }) %>
-                            <% } %>
+                            <% }) %>
+
+                            <tr id="kategori-no-results" hidden>
+                                <td colspan="4">
+                                    Kategori tidak ditemukan.
+                                </td>
+                            </tr>
+
                         </tbody>
                     </table>
 
                 </div>
             </div>
-        </section>
 
+        </section>
     </main>
 
+    <div id="kategori-modal"
+     class="kategori-modal"
+     aria-hidden="true">
+
+    <div class="kategori-modal-content"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="kategori-modal-title">
+
+        <h2 id="kategori-modal-title">
+            Konfirmasi Hapus
+        </h2>
+
+        <p id="kategori-modal-message"></p>
+
+        <div class="kategori-modal-actions">
+
+            <button type="button"
+                    class="kategori-cancel"
+                    data-kategori-cancel>
+                Batal
+            </button>
+
+            <button type="button"
+                    class="kategori-confirm"
+                    data-kategori-confirm>
+                Ya, Hapus
+            </button>
+
+        </div>
+
+    </div>
+</div>
+
+    <div id="kategori-toast"
+     class="kategori-toast"
+     role="status"
+     aria-live="polite">
+</div>
+
     <%- include('../partials/footer') %>
+
+    <script src="/js/modul-kategori.js" defer></script>
 
 </body>
 </html>

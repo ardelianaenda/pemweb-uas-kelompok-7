@@ -5,15 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <%- include('../partials/head', { title: 'Tambah Menu' }) %>
+
   <link rel="stylesheet" href="/css/menu.css">
+  <link rel="stylesheet" href="/css/menu-uas.css">
 </head>
 
 <body class="management-page">
+
   <%- include('../partials/navbar') %>
 
   <main class="container menu-page">
 
-    <!-- HEADER -->
     <div class="menu-header">
       <div>
         <span class="menu-eyebrow">SUNDAY CAFE MANAGEMENT</span>
@@ -26,7 +28,6 @@
       </a>
     </div>
 
-    <!-- PESAN ERROR -->
     <% if (pesan) { %>
       <div class="menu-alert" role="alert">
         <%= pesan %>
@@ -39,7 +40,6 @@
       </div>
     <% } %>
 
-    <!-- FORM TAMBAH -->
     <section class="menu-form-panel">
 
       <div class="menu-panel-heading">
@@ -47,12 +47,16 @@
         <p>Isi data menu dengan lengkap dan benar.</p>
       </div>
 
-      <form action="/menu/tambah"
-            method="POST"
-            class="menu-form">
+      <form
+        action="/menu/tambah"
+        method="POST"
+        class="menu-form"
+        data-menu-validation
+        novalidate>
 
         <!-- NAMA -->
         <div class="menu-field">
+
           <label for="nama">Nama Menu</label>
 
           <input
@@ -61,17 +65,29 @@
             name="nama"
             placeholder="Contoh: Matcha Latte"
             maxlength="100"
+            aria-describedby="namaFeedback"
             required
           >
+
+          <small
+            id="namaFeedback"
+            class="menu-validation-message"
+            aria-live="polite">
+          </small>
+
         </div>
 
         <!-- KATEGORI -->
         <div class="menu-field">
+
           <label for="kategori_id">Kategori Menu</label>
 
-          <select id="kategori_id"
-                  name="kategori_id"
-                  required>
+          <select
+            id="kategori_id"
+            name="kategori_id"
+            aria-describedby="kategori_idFeedback"
+            required>
+
             <option value="">-- Pilih Kategori --</option>
 
             <% kategori.forEach(item => { %>
@@ -79,13 +95,22 @@
                 <%= item.nama %>
               </option>
             <% }) %>
+
           </select>
+
+          <small
+            id="kategori_idFeedback"
+            class="menu-validation-message"
+            aria-live="polite">
+          </small>
+
         </div>
 
         <!-- HARGA DAN STOK -->
         <div class="menu-form-row">
 
           <div class="menu-field">
+
             <label for="harga">Harga (Rp)</label>
 
             <input
@@ -96,11 +121,20 @@
               min="0"
               max="99999999.99"
               step="0.01"
+              aria-describedby="hargaFeedback"
               required
             >
+
+            <small
+              id="hargaFeedback"
+              class="menu-validation-message"
+              aria-live="polite">
+            </small>
+
           </div>
 
           <div class="menu-field">
+
             <label for="stok">Stok Tersedia</label>
 
             <input
@@ -110,14 +144,23 @@
               placeholder="Contoh: 15"
               min="0"
               step="1"
+              aria-describedby="stokFeedback"
               required
             >
+
+            <small
+              id="stokFeedback"
+              class="menu-validation-message"
+              aria-live="polite">
+            </small>
+
           </div>
 
         </div>
 
         <!-- GAMBAR -->
         <div class="menu-field">
+
           <label for="gambar">Alamat Gambar</label>
 
           <input
@@ -125,16 +168,31 @@
             id="gambar"
             name="gambar"
             placeholder="/images/matcha-latte.jpg"
+            aria-describedby="gambarFeedback"
           >
 
           <small class="menu-help">
             Opsional. Simpan foto di folder public/images,
             kemudian masukkan alamatnya di sini.
           </small>
+
+          <small
+            id="gambarFeedback"
+            class="menu-validation-message"
+            aria-live="polite">
+          </small>
+
         </div>
 
-        <!-- TOMBOL -->
+        <!-- PESAN FORMULIR -->
+        <p
+          id="menuFormFeedback"
+          class="menu-validation-message"
+          role="status">
+        </p>
+
         <div class="menu-form-actions">
+
           <button
             type="submit"
             class="menu-btn-primary"
@@ -146,6 +204,7 @@
           <a href="/menu" class="menu-btn-cancel">
             Batal
           </a>
+
         </div>
 
       </form>
@@ -155,5 +214,8 @@
   </main>
 
   <%- include('../partials/footer') %>
+
+  <script src="/js/modul-menu.js" defer></script>
+
 </body>
 </html>

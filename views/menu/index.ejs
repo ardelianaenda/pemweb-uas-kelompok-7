@@ -1,15 +1,17 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<%- include('../partials/head', { title: 'Daftar Menu' }) %>
-<link rel="stylesheet" href="/css/menu.css">
+  <%- include('../partials/head', { title: 'Daftar Menu' }) %>
+
+  <link rel="stylesheet" href="/css/menu.css">
+  <link rel="stylesheet" href="/css/menu-uas.css">
 </head>
 
 <body class="management-page">
+
   <%- include('../partials/navbar') %>
 
   <main class="container menu-page">
@@ -27,25 +29,25 @@
       </a>
     </div>
 
-    <!-- PESAN -->
+    <!-- PESAN SERVER -->
     <% if (pesan) { %>
-      <div class="menu-notice" role="status">
+      <div id="menuFlashMessage" class="menu-notice" role="status">
         <%= pesan %>
       </div>
     <% } %>
 
-    <!-- INFORMASI TOTAL MENU -->
+    <!-- TOTAL MENU -->
     <div class="menu-summary">
       <div>
         <span class="menu-summary-label">Total Menu</span>
         <strong><%= menus.length %> Menu</strong>
       </div>
+
       <span class="menu-summary-note">
         Daftar makanan & minuman
       </span>
     </div>
 
-    <!-- DAFTAR MENU -->
     <% if (menus.length === 0) { %>
 
       <div class="menu-empty">
@@ -58,9 +60,27 @@
 
     <% } else { %>
 
+      <!-- LIVE SEARCH -->
+      <div class="menu-search-container">
+        <label for="menuSearch">Cari Menu</label>
+
+        <input
+          type="search"
+          id="menuSearch"
+          placeholder="Cari nama menu atau kategori..."
+          autocomplete="off"
+        >
+
+        <p id="menuSearchStatus" role="status">
+          Menampilkan <%= menus.length %> menu
+        </p>
+      </div>
+
+      <!-- TABEL MENU -->
       <div class="menu-table-container">
 
         <table class="menu-table">
+
           <thead>
             <tr>
               <th>No</th>
@@ -74,60 +94,66 @@
           </thead>
 
           <tbody>
+
             <% menus.forEach((menu, index) => { %>
 
-              <tr>
+              <tr data-menu-row>
+
                 <td data-label="No">
                   <%= index + 1 %>
                 </td>
 
-                <!-- GAMBAR -->
                 <td data-label="Foto">
+
                   <div class="menu-image-box">
+
                     <% if (menu.gambar) { %>
+
                       <img
                         src="<%= menu.gambar %>"
                         alt="<%= menu.nama %>"
                         loading="lazy"
                         onerror="this.hidden=true;this.nextElementSibling.hidden=false;"
                       >
+
                       <span class="menu-no-image" hidden>☕</span>
+
                     <% } else { %>
+
                       <span class="menu-no-image">☕</span>
+
                     <% } %>
+
                   </div>
+
                 </td>
 
-                <!-- NAMA MENU -->
                 <td data-label="Nama Menu">
                   <span class="menu-name">
                     <%= menu.nama %>
                   </span>
                 </td>
 
-                <!-- KATEGORI -->
                 <td data-label="Kategori">
                   <span class="menu-category">
                     <%= menu.nama_kategori || 'Tanpa Kategori' %>
                   </span>
                 </td>
 
-                <!-- HARGA -->
                 <td data-label="Harga">
                   <span class="menu-price">
                     Rp <%= Number(menu.harga).toLocaleString('id-ID') %>
                   </span>
                 </td>
 
-                <!-- STOK -->
                 <td data-label="Stok">
                   <span class="menu-stock">
                     <%= menu.stok %>
                   </span>
                 </td>
 
-                <!-- TOMBOL AKSI -->
                 <td data-label="Aksi">
+
                   <div class="menu-actions">
 
                     <a
@@ -139,30 +165,87 @@
                     <form
                       action="/menu/hapus/<%= menu.id %>"
                       method="POST"
-                      onsubmit="return confirm('Yakin ingin menghapus menu ini?')">
+                      class="menu-delete-form">
 
                       <button
-                        type="submit"
-                        class="menu-btn-delete">
+                        type="button"
+                        class="menu-btn-delete"
+                        data-menu-name="<%= menu.nama %>">
                         Hapus
                       </button>
 
                     </form>
 
                   </div>
+
                 </td>
+
               </tr>
 
             <% }) %>
+
           </tbody>
+
         </table>
 
       </div>
+
+      <!-- HASIL PENCARIAN KOSONG -->
+      <p id="menuNoResult" class="menu-no-result" hidden>
+        Menu yang kamu cari tidak ditemukan.
+      </p>
 
     <% } %>
 
   </main>
 
+  <!-- CUSTOM MODAL -->
+  <dialog
+    id="menuDeleteModal"
+    class="menu-modal"
+    aria-labelledby="menuModalTitle">
+
+    <div class="menu-modal-content">
+
+      <h2 id="menuModalTitle">Konfirmasi Hapus</h2>
+
+      <p id="menuModalMessage">
+        Apakah kamu yakin ingin menghapus menu ini?
+      </p>
+
+      <div class="menu-modal-actions">
+
+        <button type="button" id="menuCancelDelete">
+          Batal
+        </button>
+
+        <button type="button" id="menuConfirmDelete">
+          Ya, Hapus
+        </button>
+
+      </div>
+
+    </div>
+
+  </dialog>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="menuToast" class="menu-toast" role="status" hidden>
+
+    <span id="menuToastMessage"></span>
+
+    <button
+      type="button"
+      id="menuToastClose"
+      aria-label="Tutup notifikasi">
+      &times;
+    </button>
+
+  </div>
+
   <%- include('../partials/footer') %>
+
+  <script src="/js/modul-menu.js" defer></script>
+
 </body>
 </html>
