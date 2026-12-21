@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -19,21 +18,38 @@
           <h1>Manajemen Meja Cafe</h1>
           <p>Kelola data dan ketersediaan meja cafe.</p>
         </div>
+
         <a href="/meja/tambah" class="meja-btn meja-btn-primary">
           + Tambah Meja
         </a>
       </div>
 
       <% if (pesan) { %>
-        <div class="meja-alert" role="alert">
-          <%= pesan %>
+        <div class="meja-toast" id="mejaToast" role="status">
+          <span><%= pesan %></span>
+          <button type="button" data-meja-action="tutup-toast"
+                  aria-label="Tutup notifikasi">
+            &times;
+          </button>
         </div>
       <% } %>
 
       <section class="meja-card">
         <div class="meja-card-top">
           <h2>Daftar Meja</h2>
-          <span>Total: <%= daftarMeja.length %> meja</span>
+          <span id="mejaTotal">
+            Total: <%= daftarMeja.length %> meja
+          </span>
+        </div>
+
+        <div class="meja-search-wrap">
+          <input
+            type="search"
+            id="mejaSearch"
+            class="meja-search"
+            placeholder="Cari nomor, kapasitas, atau status meja..."
+            aria-label="Cari meja"
+          >
         </div>
 
         <div class="meja-table-wrap">
@@ -48,44 +64,49 @@
               </tr>
             </thead>
 
-            <tbody>
-              <% if (daftarMeja.length === 0) { %>
-                <tr>
-                  <td colspan="5" class="meja-empty">
-                    Belum ada data meja.
+            <tbody id="mejaTableBody">
+              <% daftarMeja.forEach(function(item) { %>
+                <tr data-meja-row>
+                  <td><%= item.id %></td>
+                  <td><strong><%= item.nomor_meja %></strong></td>
+                  <td><%= item.kapasitas %> orang</td>
+
+                  <td>
+                    <span class="meja-status <%= String(item.status).toLowerCase() %>">
+                      <%= item.status %>
+                    </span>
+                  </td>
+
+                  <td>
+                    <div class="meja-actions">
+                      <a href="/meja/edit/<%= item.id %>"
+                         class="meja-btn meja-btn-edit">
+                        Edit
+                      </a>
+
+                      <form action="/meja/hapus/<%= item.id %>"
+                            method="POST"
+                            data-form-hapus>
+                        <button
+                          type="button"
+                          class="meja-btn meja-btn-delete"
+                          data-meja-action="hapus"
+                          data-nomor="<%= item.nomor_meja %>"
+                        >
+                          Hapus
+                        </button>
+                      </form>
+                    </div>
                   </td>
                 </tr>
-              <% } else { %>
-                <% daftarMeja.forEach(function(item) { %>
-                  <tr>
-                    <td><%= item.id %></td>
-                    <td><strong><%= item.nomor_meja %></strong></td>
-                    <td><%= item.kapasitas %> orang</td>
-                    <td>
-                      <span class="meja-status <%= String(item.status).toLowerCase() %>">
-                        <%= item.status %>
-                      </span>
-                    </td>
-                    <td>
-                      <div class="meja-actions">
-                        <a href="/meja/edit/<%= item.id %>"
-                           class="meja-btn meja-btn-edit">
-                          Edit
-                        </a>
+              <% }); %>
 
-                        <form action="/meja/hapus/<%= item.id %>"
-                              method="POST"
-                              onsubmit="return confirm('Yakin hapus meja ini?')">
-                          <button type="submit"
-                                  class="meja-btn meja-btn-delete">
-                            Hapus
-                          </button>
-                        </form>
-                      </div>
-                    </td>
-                  </tr>
-                <% }); %>
-              <% } %>
+              <tr id="mejaEmpty"
+                  <%= daftarMeja.length > 0 ? 'hidden' : '' %>>
+                <td colspan="5" class="meja-empty">
+                  Belum ada data meja.
+                </td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -94,7 +115,38 @@
     </div>
   </main>
 
+  <!-- CUSTOM MODAL -->
+  <dialog id="mejaModal" class="meja-dialog"
+          aria-labelledby="mejaModalTitle">
+
+    <h2 id="mejaModalTitle">Hapus Meja?</h2>
+
+    <p id="mejaModalMessage">
+      Apakah kamu yakin ingin menghapus meja ini?
+    </p>
+
+    <div class="meja-dialog-actions">
+      <button
+        type="button"
+        class="meja-modal-cancel"
+        data-meja-action="batal"
+      >
+        Batal
+      </button>
+
+      <button
+        type="button"
+        class="meja-modal-confirm"
+        data-meja-action="konfirmasi"
+      >
+        Ya, Hapus
+      </button>
+    </div>
+  </dialog>
+
   <%- include('../partials/footer') %>
+
+  <script src="/js/modul-meja.js" defer></script>
 
 </body>
 </html>
