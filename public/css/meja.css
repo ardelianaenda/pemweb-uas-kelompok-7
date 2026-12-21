@@ -554,3 +554,29 @@ body.meja-screen .site-footer {
 .meja-text-invalid {
     color: #dc2626;
 }
+
+/* REVISI CUSTOM MODAL BERBASIS CLASSLIST */
+
+.meja-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, .55);
+}
+
+.meja-modal-overlay.is-open {
+    display: flex;
+}
+
+.meja-modal-overlay .meja-dialog {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 420px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    margin: 0;
+}
