@@ -63,7 +63,7 @@
                             </tr>
                         </thead>
 
-                        <tbody>
+                        <tbody id="kategori-tbody">
 
                             <% if (kategori.length === 0) { %>
                                 <tr>
@@ -96,7 +96,7 @@
                                                 data-nama="<%= item.nama %>"
                                             >
                                                 <button
-                                                    type="submit"
+                                                    type="button"
                                                     class="btn-delete"
                                                     data-kategori-delete
                                                 >
@@ -124,11 +124,18 @@
         </section>
     </main>
 
-    <dialog id="kategori-modal"
-            class="kategori-modal"
-            aria-labelledby="kategori-modal-title">
+    <div id="kategori-modal"
+     class="kategori-modal"
+     aria-hidden="true">
 
-        <h2 id="kategori-modal-title">Konfirmasi Hapus</h2>
+    <div class="kategori-modal-content"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="kategori-modal-title">
+
+        <h2 id="kategori-modal-title">
+            Konfirmasi Hapus
+        </h2>
 
         <p id="kategori-modal-message"></p>
 
@@ -147,14 +154,15 @@
             </button>
 
         </div>
-    </dialog>
+
+    </div>
+</div>
 
     <div id="kategori-toast"
-         class="kategori-toast"
-         role="status"
-         aria-live="polite"
-         hidden>
-    </div>
+     class="kategori-toast"
+     role="status"
+     aria-live="polite">
+</div>
 
     <%- include('../partials/footer') %>
 
