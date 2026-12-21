@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -122,17 +121,20 @@
         >
           <% ['baru', 'diproses', 'selesai', 'dibatalkan']
             .forEach(s => { %>
+
             <option
               value="<%= s %>"
               <%= data.status === s ? 'selected' : '' %>
             >
               <%= s.charAt(0).toUpperCase() + s.slice(1) %>
             </option>
+
           <% }) %>
         </select>
       </div>
 
       <div class="pesanan-actions">
+
         <button type="submit" class="btn btn-success">
           Simpan Perubahan
         </button>
@@ -140,30 +142,13 @@
         <a href="/pesanan" class="btn btn-secondary">
           Kembali
         </a>
+
       </div>
     </form>
   </main>
 
   <%- include('../partials/footer') %>
 
-  <script>
-    const menuSelect = document.getElementById('menu_id');
-    const jumlahInput = document.getElementById('jumlah');
-    const subtotalText = document.getElementById('subtotal');
-
-    function hitungSubtotal() {
-      const pilihan = menuSelect.selectedOptions[0];
-      const harga = Number(pilihan?.dataset.harga || 0);
-      const jumlah = Number(jumlahInput.value || 0);
-
-      subtotalText.textContent =
-        'Rp' + (harga * jumlah).toLocaleString('id-ID');
-    }
-
-    menuSelect.addEventListener('change', hitungSubtotal);
-    jumlahInput.addEventListener('input', hitungSubtotal);
-
-    hitungSubtotal();
-  </script>
+  <script src="/js/modul-pesanan-form.js" defer></script>
 </body>
 </html>

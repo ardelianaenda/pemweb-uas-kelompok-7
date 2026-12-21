@@ -366,3 +366,196 @@ body {
     gap: 10px;
   }
 }
+
+/* Custom Modal Pesanan */
+
+.pesanan-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 9999;
+}
+
+.pesanan-modal.active {
+  display: flex;
+}
+
+.pesanan-modal-content {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  animation: pesananModalMasuk 0.2s ease;
+}
+
+.pesanan-modal-content h2 {
+  color: #222222;
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.pesanan-modal-content p {
+  color: #666666;
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.pesanan-modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.pesanan-btn-batal,
+.pesanan-btn-konfirmasi {
+  border: none;
+  border-radius: 8px;
+  padding: 11px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.pesanan-btn-batal {
+  background: #e5e7eb;
+  color: #333333;
+}
+
+.pesanan-btn-batal:hover {
+  background: #d1d5db;
+}
+
+.pesanan-btn-konfirmasi {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.pesanan-btn-konfirmasi:hover {
+  background: #b91c1c;
+}
+
+@keyframes pesananModalMasuk {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* TOAST NOTIFICATION PESANAN */
+
+.pesanan-toast {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: #56775e;
+  color: #ffffff;
+  padding: 16px 22px;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+  font-size: 14px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-15px);
+  transition: all 0.3s ease;
+}
+
+.pesanan-toast.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.pesanan-toast button {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+
+/* LIVE SEARCH PESANAN */
+
+.pesanan-search {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.pesanan-search input {
+  width: 100%;
+  max-width: 420px;
+  padding: 12px 16px;
+  border: 1px solid #e8ded4;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #3e2c23;
+  font-size: 14px;
+  outline: none;
+}
+
+.pesanan-search input:focus {
+  border-color: #5c4033;
+  box-shadow: 0 0 0 3px rgba(92, 64, 51, 0.1);
+}
+
+#jumlahPesanan {
+  color: #5c4033;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pesanan-table tr[hidden] {
+  display: none !important;
+}
+
+#pesananTidakDitemukan td {
+  text-align: center;
+  padding: 24px;
+  color: #777777;
+}
+
+/* VALIDASI REAL-TIME PESANAN */
+
+.pesanan-form .form-control.is-valid {
+  border-color: #198754;
+  box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.12);
+}
+
+.pesanan-form .form-control.is-invalid {
+  border-color: #dc3545;
+  box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.12);
+}
+
+.pesanan-error {
+  display: block;
+  font-size: 13px;
+  color: #dc3545;
+  margin-top: 6px;
+}
+
+.pesanan-error:empty {
+  display: none;
+}
