@@ -2,8 +2,6 @@ const kategoriModel = require('../models/kategoriModel');
 
 exports.index = async (req, res, next) => {
     try {
-        const kategori =
-            await kategoriModel.getAllKategori();
 
         let successMessage = null;
         let errorMessage = null;
@@ -32,10 +30,9 @@ exports.index = async (req, res, next) => {
 
         res.render('kategori/index', {
             title: 'Kategori Menu - Sunday Cafe',
-            kategori,
             successMessage,
             errorMessage
-        });
+});
 
     } catch (error) {
         next(error);

@@ -22,6 +22,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 // CRUD Kategori - Anggota 1
 app.use('/kategori', kategoriRoutes);
+app.use('/api/kategori', require('./routes/kategoriApiRoutes'));
 
 // CRUD Menu - Anggota 2
 app.use('/menu', menuRoutes);
