@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
     <%- include('partials/head', { title: title }) %>
+    <link rel="stylesheet" href="/css/weather.css">
 </head>
 <body class="home-page">
 
@@ -75,7 +76,72 @@
 
     </div>
 </section>
+<!-- PUBLIC REST API - OPEN-METEO -->
+<section class="section weather-section">
+    <div class="container">
 
+        <article class="weather-card">
+
+            <h2>Cuaca Denpasar</h2>
+
+            <p>Informasi cuaca sekitar Sunday Cafe.</p>
+
+            <p id="weather-status"
+               data-state="idle"
+               role="status"
+               aria-live="polite">
+                Siap memuat data cuaca.
+            </p>
+
+            <div id="weather-result" hidden>
+
+                <h3 id="weather-temperature"></h3>
+                <p id="weather-condition"></p>
+
+                <div class="weather-grid">
+
+                    <div class="weather-item">
+                        <span>Kelembapan</span>
+                        <strong id="weather-humidity"></strong>
+                    </div>
+
+                    <div class="weather-item">
+                        <span>Kecepatan Angin</span>
+                        <strong id="weather-wind"></strong>
+                    </div>
+
+                </div>
+
+                <p id="weather-time"></p>
+
+            </div>
+
+            <button type="button"
+                    id="weather-reload"
+                    class="btn btn-primary">
+                Perbarui Cuaca
+            </button>
+
+            <p class="weather-source">
+                Sumber:
+                <a href="https://open-meteo.com/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Open-Meteo
+                </a>
+                ·
+                <a href="https://creativecommons.org/licenses/by/4.0/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    CC BY 4.0
+                </a>
+                · Label kondisi diterjemahkan.
+            </p>
+
+        </article>
+
+    </div>
+</section>
     <section class="section intro-section">
         <div class="container">
             <div class="section-heading center">
@@ -215,6 +281,8 @@
     </section>
 
     <%- include('partials/footer') %>
+
+    <script src="/js/modul-cuaca.js" defer></script>
 
 </body>
 </html>
