@@ -8,34 +8,46 @@
   <%- include('../partials/navbar') %>
 
   <main class="pesanan-page">
+
     <div class="pesanan-header">
       <div>
-        <span class="pesanan-eyebrow">SUNDAY CAFE MANAGEMENT</span>
+        <span class="pesanan-eyebrow">
+          SUNDAY CAFE MANAGEMENT
+        </span>
+
         <h1>Data Pesanan</h1>
         <p>Kelola pesanan pelanggan Sunday Cafe.</p>
       </div>
 
-      <a href="/pesanan/tambah" class="btn btn-primary">
+      <a href="/pesanan/tambah"
+         id="btnTambahPesanan"
+         class="btn btn-primary">
         + Tambah Pesanan
       </a>
     </div>
 
     <!-- Toast Notification -->
-    <% if (pesan) { %>
-      <div id="pesananToast" class="pesanan-toast" role="status">
-        <span><%= pesan %></span>
-        <button
-          type="button"
-          id="tutupToastPesanan"
-          aria-label="Tutup notifikasi"
-        >
-          &times;
-        </button>
-      </div>
-    <% } %>
+    <div
+      id="pesananToast"
+      class="pesanan-toast"
+      role="status"
+    >
+      <span id="pesananToastPesan">
+        <%= pesan || '' %>
+      </span>
+
+      <button
+        type="button"
+        id="tutupToastPesanan"
+        aria-label="Tutup notifikasi"
+      >
+        &times;
+      </button>
+    </div>
 
     <!-- Live Search -->
     <div class="pesanan-search">
+
       <input
         type="search"
         id="cariPesanan"
@@ -45,11 +57,35 @@
       >
 
       <span id="jumlahPesanan" aria-live="polite">
-        <%= pesanan.length %> pesanan
+        0 pesanan
       </span>
+
     </div>
 
+    <!-- UI State -->
+    <div
+      id="pesananState"
+      class="pesanan-api-state"
+      data-state="idle"
+      aria-live="polite"
+    >
+      <span id="pesananStateText">
+        Siap memuat data pesanan.
+      </span>
+
+      <button
+        type="button"
+        id="pesananRetry"
+        class="btn btn-secondary btn-sm"
+        hidden
+      >
+        Coba Lagi
+      </button>
+    </div>
+
+    <!-- Tabel Pesanan -->
     <div class="table-responsive">
+
       <table class="pesanan-table">
         <thead>
           <tr>
@@ -66,101 +102,40 @@
           </tr>
         </thead>
 
-        <tbody>
-          <% if (pesanan.length === 0) { %>
-            <tr>
-              <td colspan="10" class="text-center">
-                Belum ada pesanan.
-              </td>
-            </tr>
-          <% } else { %>
-
-            <% pesanan.forEach((p, index) => { %>
-              <tr data-pesanan-row>
-                <td><%= index + 1 %></td>
-
-                <td><%= p.nama_pelanggan %></td>
-
-                <td><%= p.nama_menu %></td>
-
-                <td><%= p.nomor_meja %></td>
-
-                <td>
-                  Rp<%= Number(p.harga).toLocaleString('id-ID') %>
-                </td>
-
-                <td><%= p.jumlah %></td>
-
-                <td class="pesanan-total">
-                  Rp<%= Number(p.subtotal).toLocaleString('id-ID') %>
-                </td>
-
-                <td>
-                  <span class="pesanan-status status-<%= p.status %>">
-                    <%= p.status %>
-                  </span>
-                </td>
-
-                <td>
-                  <%= new Date(p.tanggal_pesanan)
-                    .toLocaleString('id-ID') %>
-                </td>
-
-                <td>
-                  <div class="pesanan-actions">
-                    <a
-                      href="/pesanan/edit/<%= p.id %>"
-                      class="btn btn-warning btn-sm"
-                    >
-                      Edit
-                    </a>
-
-                    <form
-                      action="/pesanan/hapus/<%= p.id %>"
-                      method="POST"
-                      class="form-hapus-pesanan"
-                    >
-                      <button
-                        type="button"
-                        class="btn btn-danger btn-sm btn-hapus-pesanan"
-                      >
-                        Hapus
-                      </button>
-                    </form>
-                  </div>
-                </td>
-              </tr>
-            <% }) %>
-
-            <tr id="pesananTidakDitemukan" hidden>
-              <td colspan="10" class="text-center">
-                Pesanan tidak ditemukan.
-              </td>
-            </tr>
-
-          <% } %>
+        <tbody id="daftarPesanan">
+          <tr>
+            <td colspan="10" class="text-center">
+              Menunggu data pesanan...
+            </td>
+          </tr>
         </tbody>
       </table>
+
     </div>
   </main>
 
-  <!-- Custom Modal -->
+  <!-- Custom Modal Hapus -->
   <div
     id="modalHapusPesanan"
     class="pesanan-modal"
     aria-hidden="true"
   >
+
     <div
       class="pesanan-modal-content"
       role="dialog"
       aria-modal="true"
       aria-labelledby="judulModalPesanan"
     >
-      <h2 id="judulModalPesanan">Hapus Pesanan?</h2>
+
+      <h2 id="judulModalPesanan">
+        Hapus Pesanan?
+      </h2>
 
       <p>Apakah kamu yakin ingin menghapus pesanan ini?</p>
 
       <div class="pesanan-modal-actions">
+
         <button
           type="button"
           id="batalHapusPesanan"
@@ -176,6 +151,7 @@
         >
           Ya, Hapus
         </button>
+
       </div>
     </div>
   </div>
@@ -183,5 +159,6 @@
   <%- include('../partials/footer') %>
 
   <script src="/js/modul-pesanan.js" defer></script>
+
 </body>
 </html>

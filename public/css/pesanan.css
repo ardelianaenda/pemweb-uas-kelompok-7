@@ -559,3 +559,77 @@ body {
 .pesanan-error:empty {
   display: none;
 }
+
+/* MILESTONE 2 - ASYNC UI STATE */
+
+.pesanan-api-state {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  background: #f2ece4;
+  color: #5c4033;
+  font-size: 14px;
+}
+
+.pesanan-api-state[data-state="loading"] {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.pesanan-api-state[data-state="success"] {
+  background: #e7f3e9;
+  color: #316340;
+}
+
+.pesanan-api-state[data-state="empty"] {
+  background: #f2ece4;
+  color: #795d48;
+}
+
+.pesanan-api-state[data-state="error"] {
+  background: #fbe4e4;
+  color: #a12626;
+}
+
+.pesanan-api-state[data-state="loading"]
+#pesananStateText::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 8px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  vertical-align: middle;
+  animation: pesananLoading 0.7s linear infinite;
+}
+
+@keyframes pesananLoading {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+#pesananRetry[hidden] {
+  display: none !important;
+}
+
+.pesanan-toast.is-error {
+  background: #b9473e;
+}
+
+.pesanan-page button:disabled,
+.pesanan-modal button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#daftarPesanan .text-center {
+  text-align: center;
+  padding: 24px;
+}
