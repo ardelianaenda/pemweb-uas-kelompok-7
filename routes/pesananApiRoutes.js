@@ -11,34 +11,22 @@ const asyncHandler = (fn) => (req, res, next) => {
   ).catch(next);
 };
 
-// READ semua pesanan dan pencarian
-router.get(
-  '/',
-  asyncHandler(controller.getAll)
-);
+// READ semua pesanan
+router.get('/', asyncHandler(controller.getAll));
+
+// Pilihan dropdown
+router.get('/options', asyncHandler(controller.getOptions));
 
 // READ detail pesanan
-router.get(
-  '/:id',
-  asyncHandler(controller.getById)
-);
+router.get('/:id', asyncHandler(controller.getById));
 
-// CREATE pesanan
-router.post(
-  '/',
-  asyncHandler(controller.create)
-);
+// CREATE
+router.post('/', asyncHandler(controller.create));
 
-// UPDATE pesanan
-router.put(
-  '/:id',
-  asyncHandler(controller.update)
-);
+// UPDATE
+router.put('/:id', asyncHandler(controller.update));
 
-// DELETE pesanan
-router.delete(
-  '/:id',
-  asyncHandler(controller.remove)
-);
+// DELETE
+router.delete('/:id', asyncHandler(controller.remove));
 
 module.exports = router;

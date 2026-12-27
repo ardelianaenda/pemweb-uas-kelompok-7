@@ -268,3 +268,14 @@ exports.remove = async (req, res) => {
     data: { id }
   });
 };
+
+// GET pilihan dropdown pesanan
+exports.getOptions = async (req, res) => {
+  const data = await Pesanan.getOptions();
+
+  return res.status(200).json({
+    sukses: true,
+    pesan: 'Pilihan pesanan berhasil dimuat.',
+    data
+  });
+};

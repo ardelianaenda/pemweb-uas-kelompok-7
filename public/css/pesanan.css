@@ -633,3 +633,51 @@ body {
   text-align: center;
   padding: 24px;
 }
+
+/* MODAL FORM PESANAN - MILESTONE 2 */
+
+.pesanan-form-modal-content {
+  max-width: 640px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  text-align: left;
+}
+
+.pesanan-form-modal-content h2 {
+  text-align: left;
+  margin-bottom: 20px;
+  color: #3e2c23;
+}
+
+.pesanan-form-modal-content .pesanan-form {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+.pesanan-form-modal-content .form-group {
+  margin-bottom: 16px;
+}
+
+.pesanan-form-modal-content .pesanan-modal-actions {
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.pesanan-api-state button[hidden] {
+  display: none !important;
+}
+
+.pesanan-api-state[data-state="loading"]
+#pesananFormStateText::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 8px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  vertical-align: middle;
+  animation: pesananLoading 0.7s linear infinite;
+}
