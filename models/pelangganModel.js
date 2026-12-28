@@ -1,11 +1,26 @@
-
 const db = require('../config/database');
 
-// READ - Mengambil semua pelanggan
-const getAllPelanggan = async () => {
+// READ - Mengambil dan mencari data pelanggan
+const getAllPelanggan = async (q = '') => {
+
+  if (q) {
+    const keyword = `%${q}%`;
+
+    const [rows] = await db.execute(
+      `SELECT id, nama, no_hp
+       FROM pelanggan
+       WHERE nama LIKE ? OR no_hp LIKE ?
+       ORDER BY id ASC`,
+      [keyword, keyword]
+    );
+
+    return rows;
+  }
+
   const [rows] = await db.execute(
     'SELECT id, nama, no_hp FROM pelanggan ORDER BY id ASC'
   );
+
   return rows;
 };
 

@@ -30,6 +30,7 @@ app.use('/api/menu', require('./routes/menuApiRoutes'));
 
 // CRUD Pelanggan - Anggota 3
 app.use('/pelanggan', pelangganRoutes);
+app.use('/api/pelanggan', require('./routes/pelangganApiRoutes'));
 
 // CRUD Meja - Anggota 4
 app.use('/meja', mejaRoutes);
