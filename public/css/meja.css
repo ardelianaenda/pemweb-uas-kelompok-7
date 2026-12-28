@@ -580,3 +580,8 @@ body.meja-screen .site-footer {
     overflow-y: auto;
     margin: 0;
 }
+/* FIX TOAST NOTIFICATION */
+#mejaToast[hidden] {
+    display: none !important;
+}
+

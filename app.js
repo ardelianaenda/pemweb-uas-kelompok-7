@@ -33,6 +33,13 @@ app.use('/pelanggan', pelangganRoutes);
 // CRUD Meja - Anggota 4
 app.use('/meja', mejaRoutes);
 
+app.use('/api/meja', require('./routes/mejaApiRoutes'));
+
+app.use(
+  '/api/meja',
+  require('./controllers/mejaApiController').apiErrorHandler
+);
+
 // CRUD Pesanan - Anggota 5
 app.use('/pesanan', pesananRoutes);
 
