@@ -1,7 +1,6 @@
-
 # Sunday Cafe Management
 
-Milestone 1 Proyek UAS Pemrograman Web  
+Milestone 1 dan Milestone 2 Proyek UAS Pemrograman Web  
 Kelompok 7
 
 ## 1. Identitas Tim
@@ -39,8 +38,7 @@ Kelompok 7
    npm install
    ```
 
-3. Salin `.env.example` menjadi `.env` jika belum tersedia,
-   kemudian sesuaikan konfigurasi MySQL lokal.
+3. Salin `.env.example` menjadi `.env` jika belum tersedia, kemudian sesuaikan konfigurasi MySQL lokal.
 
 4. Impor `database.sql` ke MySQL apabila database belum tersedia.
 
@@ -52,10 +50,9 @@ Kelompok 7
 
 6. Buka http://localhost:3000 pada browser.
 
-
 ## 4. Dokumentasi REST API — Milestone 2
 
-### Modul Pelanggan
+### 4.1 Modul Pelanggan
 
 - Penanggung jawab: Diandra Maharani
 - NIM: 42530031
@@ -95,7 +92,6 @@ Content-Type: application/json
 }
 ```
 
-
 #### Contoh Response POST (201 Created)
 
 ```json
@@ -111,7 +107,6 @@ Content-Type: application/json
   }
 }
 ```
-
 
 #### Contoh Response PUT (200 OK)
 
@@ -167,8 +162,7 @@ Content-Type: application/json
 - Tombol Retry ketika request gagal.
 - Custom modal dan toast notification.
 - Event delegation menggunakan closest().
-- Rendering DOM menggunakan DocumentFragment,
-  textContent, dan replaceChildren().
+- Rendering DOM menggunakan DocumentFragment, textContent, dan replaceChildren().
 - Validasi regex secara real-time.
 - Pencegahan double submit.
 - Debounce dan AbortController pada pencarian.
@@ -179,8 +173,7 @@ Content-Type: application/json
 - Validasi input pada frontend dan backend.
 - Penggunaan textContent untuk mencegah eksekusi HTML.
 - Pengujian REST API menggunakan Postman.
-- Pengujian Fetch API menggunakan Chrome DevTools
-  pada tab Network (Fetch/XHR).
+- Pengujian Fetch API menggunakan Chrome DevTools pada tab Network (Fetch/XHR).
 
 #### File Implementasi
 
@@ -191,3 +184,88 @@ Content-Type: application/json
 - `views/pelanggan/index.ejs`
 - `public/js/modul-pelanggan-api.js`
 - `public/css/pelanggan-api.css`
+
+### 4.2 Modul Menu
+
+- Penanggung jawab: Ladhisya Izyafa Faiqatuzihni
+- NIM: 42530032
+- Branch: `feature/api-menu-disya`
+- Base URL: `/api/menu`
+
+#### Endpoint REST API
+
+| Method | Endpoint | Fungsi | Status Sukses |
+|---|---|---|---|
+| GET | `/api/menu` | Menampilkan daftar menu | 200 |
+| GET | `/api/menu?q=matcha` | Pencarian menu | 200 |
+| GET | `/api/menu/:id` | Menampilkan detail menu | 200 |
+| POST | `/api/menu` | Menambahkan menu | 201 |
+| PUT | `/api/menu/:id` | Memperbarui menu | 200 |
+| DELETE | `/api/menu/:id` | Menghapus menu | 200 |
+
+#### Contoh Request Body POST dan PUT
+
+```json
+{
+  "nama": "Matcha Latte",
+  "kategori_id": 2,
+  "harga": 22000,
+  "stok": 15,
+  "gambar": "/images/matcha-latte.jpg"
+}
+```
+
+#### Contoh Response JSON
+
+```json
+{
+  "sukses": true,
+  "pesan": "Data menu berhasil dimuat.",
+  "total": 1,
+  "data": [
+    {
+      "id": 7,
+      "nama": "Matcha Latte",
+      "kategori_id": 2,
+      "harga": "22000.00",
+      "stok": 15,
+      "gambar": "/images/matcha-latte.jpg"
+    }
+  ]
+}
+```
+
+#### HTTP Status Code
+
+- 200: Permintaan berhasil.
+- 201: Data berhasil ditambahkan.
+- 400: Data input tidak valid.
+- 404: ID tidak valid atau data tidak ditemukan.
+- 409: Menu masih digunakan pada pesanan.
+- 500: Kesalahan internal server.
+
+#### Implementasi Frontend
+
+- Fetch API menggunakan async/await dan try-catch-finally.
+- CRUD dan Live Search tanpa full-page reload.
+- Idle, Loading, Success, Empty, dan Error State.
+- Tombol Retry dan pencegahan double-submit.
+- Custom Modal, Toast Notification, dan Event Delegation.
+- Validasi Regex secara real-time.
+- Rendering DOM menggunakan DocumentFragment, replaceChildren(), dan textContent.
+
+#### Keamanan
+
+- Prepared Statements menggunakan parameter SQL (?).
+- Validasi input pada frontend dan backend.
+- Penggunaan textContent untuk rendering data dinamis.
+- Respons error tidak membocorkan detail query SQL.
+
+#### File Implementasi
+
+- `controllers/menuApiController.js`
+- `models/menuModel.js`
+- `routes/menuApiRoutes.js`
+- `public/js/modul-menu-api.js`
+- `public/css/menu-api.css`
+- `views/menu/index.ejs`

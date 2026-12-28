@@ -6,7 +6,9 @@ const db = typeof pool.promise === 'function'
   : pool;
 
 // READ: menampilkan semua menu
-async function getAll() {
+async function getAll(q = '') {
+  const keyword = `%${q}%`;
+
   const [rows] = await db.execute(`
     SELECT
       m.id, m.nama, m.kategori_id,
@@ -14,8 +16,10 @@ async function getAll() {
       k.nama AS nama_kategori
     FROM menu m
     LEFT JOIN kategori k ON m.kategori_id = k.id
+    WHERE m.nama LIKE ?
+       OR k.nama LIKE ?
     ORDER BY m.id DESC
-  `);
+  `, [keyword, keyword]);
 
   return rows;
 }

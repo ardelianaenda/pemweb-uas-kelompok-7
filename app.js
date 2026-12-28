@@ -26,6 +26,7 @@ app.use('/api/kategori', require('./routes/kategoriApiRoutes'));
 
 // CRUD Menu - Anggota 2
 app.use('/menu', menuRoutes);
+app.use('/api/menu', require('./routes/menuApiRoutes'));
 
 // CRUD Pelanggan - Anggota 3
 app.use('/pelanggan', pelangganRoutes);
@@ -34,8 +35,16 @@ app.use('/api/pelanggan', require('./routes/pelangganApiRoutes'));
 // CRUD Meja - Anggota 4
 app.use('/meja', mejaRoutes);
 
+app.use('/api/meja', require('./routes/mejaApiRoutes'));
+
+app.use(
+  '/api/meja',
+  require('./controllers/mejaApiController').apiErrorHandler
+);
+
 // CRUD Pesanan - Anggota 5
 app.use('/pesanan', pesananRoutes);
+app.use('/api/pesanan', require('./routes/pesananApiRoutes'));
 
 // Dashboard Sunday Cafe
 app.use('/', dashboardRoutes);
