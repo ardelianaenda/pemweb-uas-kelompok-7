@@ -26,6 +26,7 @@ app.use('/api/kategori', require('./routes/kategoriApiRoutes'));
 
 // CRUD Menu - Anggota 2
 app.use('/menu', menuRoutes);
+app.use('/api/menu', require('./routes/menuApiRoutes'));
 
 // CRUD Pelanggan - Anggota 3
 app.use('/pelanggan', pelangganRoutes);
