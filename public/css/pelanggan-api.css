@@ -1,0 +1,197 @@
+
+/* ========================================
+   MILESTONE 2 - MODUL PELANGGAN
+   Diandra Maharani - 42530031
+   ======================================== */
+
+/* 1. HIDDEN STATE */
+
+.pelanggan-page [hidden] {
+  display: none !important;
+}
+
+/* 2. UI STATES */
+
+.pelanggan-state {
+  padding: 40px 20px;
+  margin: 16px 0;
+  text-align: center;
+  background: #fafaf9;
+  border: 1px solid #e7e5e4;
+  border-radius: 12px;
+  color: #57534e;
+}
+
+.pelanggan-state p {
+  margin: 10px 0;
+}
+
+/* SUCCESS STATE */
+
+.pelanggan-state-success {
+  padding: 12px 16px;
+  margin: 12px 0;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+  color: #15803d;
+  font-size: 14px;
+}
+
+/* ERROR STATE */
+
+.pelanggan-state-error {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+.pelanggan-state-error button {
+  margin-top: 12px;
+}
+
+/* 3. LOADING SPINNER */
+
+.pelanggan-spinner {
+  width: 32px;
+  height: 32px;
+  margin: 0 auto 16px;
+  border: 4px solid #e7e5e4;
+  border-top-color: #92400e;
+  border-radius: 50%;
+  animation: pelangganSpin 0.8s linear infinite;
+}
+
+@keyframes pelangganSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 4. MODAL FORM TAMBAH DAN EDIT */
+
+#modalFormPelanggan .pelanggan-modal {
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.pelanggan-form-group {
+  margin-bottom: 18px;
+}
+
+.pelanggan-form-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #292524;
+}
+
+.pelanggan-form-group input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid #d6d3d1;
+  border-radius: 8px;
+  font: inherit;
+  color: #292524;
+  background: #ffffff;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.pelanggan-form-group input:focus {
+  border-color: #92400e;
+  box-shadow: 0 0 0 3px rgba(146, 64, 14, 0.12);
+}
+
+/* 5. VALIDASI REGEX REAL-TIME */
+
+.pelanggan-form-group input.pelanggan-valid {
+  border: 1.5px solid #15803d;
+  background: #f0fdf4;
+}
+
+.pelanggan-form-group input.pelanggan-invalid {
+  border: 1.5px solid #dc2626;
+  background: #fef2f2;
+}
+
+.pelanggan-form-group .pelanggan-feedback {
+  display: block;
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.feedback-valid {
+  color: #15803d;
+}
+
+.feedback-invalid {
+  color: #dc2626;
+}
+
+/* 6. ERROR PADA MODAL */
+
+#formError,
+#hapusError {
+  padding: 12px;
+  margin: 12px 0;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  color: #b91c1c;
+  font-size: 13px;
+}
+
+/* 7. DISABLED BUTTON DAN ANTI DOUBLE SUBMIT */
+
+.pelanggan-page button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pelanggan-page input:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* 8. TOMBOL AKSI TABEL */
+
+.pelanggan-aksi {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pelanggan-aksi button {
+  font: inherit;
+  cursor: pointer;
+}
+
+/* 9. RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+  #modalFormPelanggan .pelanggan-modal {
+    padding: 20px;
+  }
+
+  .pelanggan-modal-actions {
+    flex-wrap: wrap;
+  }
+
+  .pelanggan-modal-actions button {
+    flex: 1;
+  }
+
+  .pelanggan-state {
+    padding: 25px 15px;
+  }
+
+  .pelanggan-table-wrap {
+    overflow-x: auto;
+  }
+}
