@@ -140,3 +140,55 @@
 #kategori-form .validation-message.invalid {
     color: #dc2626;
 }
+/* Asynchronous UI State */
+.kategori-api-status {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.kategori-spinner {
+    width: 20px;
+    height: 20px;
+    border: 3px solid #e5e7eb;
+    border-top-color: #795548;
+    border-radius: 50%;
+    animation: kategori-spin 0.8s linear infinite;
+}
+
+@keyframes kategori-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+#kategori-state[data-state="error"] {
+    color: #dc2626;
+}
+
+#kategori-spinner[hidden],
+#kategori-retry[hidden] {
+    display: none !important;
+}
+/* Formulir kategori tanpa reload */
+#kategori-form-panel {
+    margin: 24px 0;
+}
+
+#kategori-form-panel[hidden] {
+    display: none !important;
+}
+
+#kategori-form-status[data-state="error"] {
+    color: #dc2626;
+}
+
+#kategori-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+#kategori-detail-retry[hidden] {
+    display: none !important;
+}

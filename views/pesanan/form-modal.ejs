@@ -1,0 +1,115 @@
+<div
+  id="modalFormPesanan"
+  class="pesanan-modal"
+  aria-hidden="true"
+>
+  <div
+    class="pesanan-modal-content pesanan-form-modal-content"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="judulFormPesanan"
+  >
+
+    <h2 id="judulFormPesanan">Tambah Pesanan</h2>
+
+    <form id="formModalPesanan"
+          class="pesanan-form">
+
+      <div class="form-group">
+        <label for="pelanggan_id">Nama Pelanggan</label>
+
+        <select
+          id="pelanggan_id"
+          name="pelanggan_id"
+          class="form-control"
+          required
+        >
+          <option value="">Pilih Pelanggan</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="menu_id">Pilih Menu</label>
+
+        <select
+          id="menu_id"
+          name="menu_id"
+          class="form-control"
+          required
+        >
+          <option value="">Pilih Menu</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="meja_id">Nomor Meja</label>
+
+        <select
+          id="meja_id"
+          name="meja_id"
+          class="form-control"
+          required
+        >
+          <option value="">Pilih Meja</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="jumlah">Jumlah Pesanan</label>
+
+        <input
+          type="number"
+          id="jumlah"
+          name="jumlah"
+          class="form-control"
+          min="1"
+          step="1"
+          value="1"
+          required
+        >
+      </div>
+
+      <div class="pesanan-ringkasan">
+        <span>Perkiraan Subtotal</span>
+        <strong id="subtotal">Rp0</strong>
+      </div>
+
+      <div class="form-group">
+        <label for="status">Status Pesanan</label>
+
+        <select
+          id="status"
+          name="status"
+          class="form-control"
+          required
+        >
+          <option value="baru">Baru</option>
+          <option value="diproses">Diproses</option>
+          <option value="selesai">Selesai</option>
+          <option value="dibatalkan">Dibatalkan</option>
+        </select>
+      </div>
+
+      <div class="pesanan-modal-actions">
+
+        <button
+          type="button"
+          id="batalFormPesanan"
+          class="pesanan-btn-batal"
+        >
+          Batal
+        </button>
+
+        <button
+          type="submit"
+          id="simpanFormPesanan"
+          class="btn btn-success"
+          disabled
+        >
+          Simpan Pesanan
+        </button>
+
+      </div>
+    </form>
+  </div>
+</div>

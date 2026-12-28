@@ -1,10 +1,11 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
   <%- include('../partials/head', { title: 'Daftar Meja - Sunday Cafe' }) %>
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/meja.css">
 </head>
+
 <body class="management-page meja-screen">
 
   <%- include('../partials/navbar') %>
@@ -19,41 +20,103 @@
           <p>Kelola data dan ketersediaan meja cafe.</p>
         </div>
 
-        <a href="/meja/tambah" class="meja-btn meja-btn-primary">
+        <button type="button" id="mejaTambah" class="meja-btn meja-btn-primary">
           + Tambah Meja
-        </a>
+        </button>
       </div>
 
-      <% if (pesan) { %>
-        <div class="meja-toast" id="mejaToast" role="status">
-          <span><%= pesan %></span>
+      <div id="mejaToast" class="meja-toast" role="status" hidden>
+        <span id="mejaToastMessage"></span>
+        <button type="button" id="mejaToastClose" aria-label="Tutup notifikasi">
+          &times;
+        </button>
+      </div>
 
-          <button type="button" data-meja-action="tutup-toast"
-                  aria-label="Tutup notifikasi">
-            &times;
+      <section id="mejaFormCard" class="meja-form-card meja-api-form-card" hidden>
+        <h2 id="mejaFormTitle">Tambah Meja</h2>
+
+        <form id="formMeja" novalidate>
+
+          <div class="meja-form-group">
+            <label for="nomor_meja">Nomor Meja</label>
+            <input type="text" id="nomor_meja" name="nomor_meja"
+                   maxlength="10" placeholder="Contoh: M04"
+                   aria-describedby="nomor_meja-feedback" required>
+
+            <small id="nomor_meja-feedback"
+                   class="meja-feedback" aria-live="polite"></small>
+          </div>
+
+          <div class="meja-form-group">
+            <label for="kapasitas">Kapasitas Meja</label>
+            <input type="number" id="kapasitas" name="kapasitas"
+                   min="1" max="2147483647" step="1"
+                   placeholder="Contoh: 4"
+                   aria-describedby="kapasitas-feedback" required>
+
+            <small id="kapasitas-feedback"
+                   class="meja-feedback" aria-live="polite"></small>
+          </div>
+
+          <div class="meja-form-group">
+            <label for="status">Status Meja</label>
+
+            <select id="status" name="status"
+                    aria-describedby="status-feedback" required>
+              <option value="tersedia">Tersedia</option>
+              <option value="terisi">Terisi</option>
+              <option value="reservasi">Reservasi</option>
+            </select>
+
+            <small id="status-feedback"
+                   class="meja-feedback" aria-live="polite"></small>
+          </div>
+
+          <div id="mejaFormState" class="meja-api-state"
+               data-state="idle" role="status">
+            Silakan isi data meja.
+          </div>
+
+          <button type="button" id="mejaFormRetry"
+                  class="meja-btn meja-btn-back" hidden>
+            Coba Lagi
           </button>
-        </div>
-      <% } %>
+
+          <div class="meja-form-actions">
+            <button type="button" id="mejaFormCancel"
+                    class="meja-btn meja-btn-back">
+              Batal
+            </button>
+            <button type="submit" id="mejaSubmit"
+                    class="meja-btn meja-btn-primary">
+              Simpan Meja
+            </button>
+          </div>
+        </form>
+      </section>
 
       <section class="meja-card">
         <div class="meja-card-top">
           <h2>Daftar Meja</h2>
-
-          <span id="mejaTotal">
-            Total: <%= daftarMeja.length %> meja
-          </span>
+          <span id="mejaTotal">Total: 0 meja</span>
         </div>
 
-        <!-- LIVE SEARCH -->
         <div class="meja-search-wrap">
-          <input
-            type="search"
-            id="mejaSearch"
-            class="meja-search"
-            placeholder="Cari nomor, kapasitas, atau status meja..."
-            aria-label="Cari meja"
-          >
+          <input type="search" id="mejaSearch"
+                 class="meja-search"
+                 placeholder="Cari nomor, kapasitas, atau status meja..."
+                 aria-label="Cari meja">
         </div>
+
+        <div id="mejaListState" class="meja-api-state"
+             data-state="idle" role="status" aria-live="polite">
+          Siap memuat data meja.
+        </div>
+
+        <button type="button" id="mejaRetry"
+                class="meja-btn meja-btn-back" hidden>
+          Coba Lagi
+        </button>
 
         <div class="meja-table-wrap">
           <table class="meja-table">
@@ -66,57 +129,7 @@
                 <th>Aksi</th>
               </tr>
             </thead>
-
-            <tbody id="mejaTableBody">
-
-              <% daftarMeja.forEach(function(item) { %>
-                <tr data-meja-row>
-                  <td><%= item.id %></td>
-                  <td><strong><%= item.nomor_meja %></strong></td>
-                  <td><%= item.kapasitas %> orang</td>
-
-                  <td>
-                    <span class="meja-status <%= String(item.status).toLowerCase() %>">
-                      <%= item.status %>
-                    </span>
-                  </td>
-
-                  <td>
-                    <div class="meja-actions">
-
-                      <a href="/meja/edit/<%= item.id %>"
-                         class="meja-btn meja-btn-edit">
-                        Edit
-                      </a>
-
-                      <form
-                        action="/meja/hapus/<%= item.id %>"
-                        method="POST"
-                        data-form-hapus
-                      >
-                        <button
-                          type="button"
-                          class="meja-btn meja-btn-delete"
-                          data-meja-action="hapus"
-                          data-nomor="<%= item.nomor_meja %>"
-                        >
-                          Hapus
-                        </button>
-                      </form>
-
-                    </div>
-                  </td>
-                </tr>
-              <% }); %>
-
-              <tr id="mejaEmpty"
-                  <%= daftarMeja.length > 0 ? 'hidden' : '' %>>
-                <td colspan="5" class="meja-empty">
-                  Belum ada data meja.
-                </td>
-              </tr>
-
-            </tbody>
+            <tbody id="mejaTableBody"></tbody>
           </table>
         </div>
       </section>
@@ -124,14 +137,9 @@
     </div>
   </main>
 
-  <!-- CUSTOM MODAL BERBASIS CLASSLIST -->
-  <div id="mejaModal"
-       class="meja-modal-overlay"
-       aria-hidden="true">
+  <div id="mejaModal" class="meja-modal-overlay" aria-hidden="true">
 
-    <div class="meja-dialog"
-         role="dialog"
-         aria-modal="true"
+    <div class="meja-dialog" role="dialog" aria-modal="true"
          aria-labelledby="mejaModalTitle">
 
       <h2 id="mejaModalTitle">Hapus Meja?</h2>
@@ -140,21 +148,20 @@
         Apakah kamu yakin ingin menghapus meja ini?
       </p>
 
+      <p id="mejaDeleteError" class="meja-delete-error"
+         role="alert" hidden></p>
+
       <div class="meja-dialog-actions">
 
-        <button
-          type="button"
-          class="meja-modal-cancel"
-          data-meja-action="batal"
-        >
+        <button type="button" id="mejaDeleteCancel"
+                class="meja-modal-cancel"
+                data-meja-action="batal">
           Batal
         </button>
 
-        <button
-          type="button"
-          class="meja-modal-confirm"
-          data-meja-action="konfirmasi"
-        >
+        <button type="button" id="mejaDeleteConfirm"
+                class="meja-modal-confirm"
+                data-meja-action="konfirmasi">
           Ya, Hapus
         </button>
 

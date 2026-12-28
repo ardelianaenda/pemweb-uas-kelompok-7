@@ -1,10 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <%- include('../partials/head') %>
   <link rel="stylesheet" href="/css/pelanggan.css">
   <link rel="stylesheet" href="/css/pelanggan-uas.css">
+  <link rel="stylesheet" href="/css/pelanggan-api.css">
 </head>
 
 <body class="pelanggan-page">
@@ -14,6 +14,7 @@
   <main class="pelanggan-main">
     <div class="pelanggan-card">
 
+      <!-- HEADER -->
       <div class="pelanggan-toolbar">
         <div>
           <h1 class="pelanggan-judul">Data Pelanggan</h1>
@@ -22,10 +23,11 @@
           </p>
         </div>
 
-        <a href="/pelanggan/tambah"
-           class="pelanggan-btn pelanggan-btn-primary">
+        <button type="button"
+                id="tambahPelanggan"
+                class="pelanggan-btn pelanggan-btn-primary">
           + Tambah Pelanggan
-        </a>
+        </button>
       </div>
 
       <!-- LIVE SEARCH -->
@@ -36,28 +38,75 @@
           id="searchPelanggan"
           class="pelanggan-search"
           placeholder="Cari nama atau nomor HP..."
+          autocomplete="off"
         >
       </div>
 
       <!-- TOAST NOTIFICATION -->
-      <% if (pesan || error) { %>
-        <div id="pelangganToast"
-             class="pelanggan-toast <%= error ? 'toast-error' : 'toast-success' %>"
-             role="<%= error ? 'alert' : 'status' %>">
+      <div id="pelangganToast"
+           class="pelanggan-toast"
+           role="status"
+           aria-live="polite"
+           hidden>
+        <span id="pesanToast"></span>
+        <button type="button"
+                id="tutupToast"
+                aria-label="Tutup notifikasi">
+          &times;
+        </button>
+      </div>
 
-          <span><%= error || pesan %></span>
+      <!-- UI STATE: IDLE -->
+      <div id="pelangganIdle"
+           class="pelanggan-state">
+        Siap memuat data pelanggan.
+      </div>
 
-          <button type="button"
-                  id="tutupToast"
-                  aria-label="Tutup notifikasi">
-            &times;
-          </button>
-        </div>
-      <% } %>
+      <!-- UI STATE: LOADING -->
+      <div id="pelangganLoading"
+           class="pelanggan-state"
+           role="status"
+           hidden>
+        <div class="pelanggan-spinner"></div>
+        <p>Memuat data pelanggan...</p>
+      </div>
 
-      <div class="pelanggan-table-wrap">
+      <!-- UI STATE: SUCCESS -->
+      <div id="pelangganSuccess"
+           class="pelanggan-state-success"
+           role="status"
+           hidden>
+        <span id="jumlahPelanggan"></span>
+      </div>
+
+      <!-- UI STATE: EMPTY -->
+      <div id="pelangganEmpty"
+           class="pelanggan-state"
+           role="status"
+           hidden>
+        <p id="pesanEmpty">Belum ada data pelanggan.</p>
+      </div>
+
+      <!-- UI STATE: ERROR -->
+      <div id="pelangganError"
+           class="pelanggan-state pelanggan-state-error"
+           role="alert"
+           hidden>
+        <p id="pesanError">Gagal memuat data pelanggan.</p>
+
+        <button type="button"
+                id="retryPelanggan"
+                class="pelanggan-btn pelanggan-btn-primary">
+          Coba Lagi
+        </button>
+      </div>
+
+      <!-- TABEL DINAMIS -->
+      <div id="pelangganTableWrap"
+           class="pelanggan-table-wrap"
+           hidden>
+
         <table class="pelanggan-table">
-
           <thead>
             <tr>
               <th>ID</th>
@@ -67,102 +116,136 @@
             </tr>
           </thead>
 
-          <tbody id="pelangganTableBody">
-
-            <% if (daftarPelanggan.length === 0) { %>
-              <tr>
-                <td colspan="4" style="text-align:center;">
-                  Belum ada data pelanggan.
-                </td>
-              </tr>
-            <% } else { %>
-
-              <% daftarPelanggan.forEach(function(pelanggan) { %>
-
-                <tr data-pelanggan-row>
-                  <td><%= pelanggan.id %></td>
-                  <td><%= pelanggan.nama %></td>
-                  <td><%= pelanggan.no_hp %></td>
-
-                  <td>
-                    <div class="pelanggan-aksi">
-
-                      <a href="/pelanggan/edit/<%= pelanggan.id %>"
-                         class="pelanggan-btn pelanggan-btn-edit">
-                        Edit
-                      </a>
-
-                      <form
-                        action="/pelanggan/hapus/<%= pelanggan.id %>"
-                        method="POST">
-
-                        <button
-                          type="button"
-                          class="pelanggan-btn pelanggan-btn-danger"
-                          data-action="hapus"
-                          data-nama="<%= pelanggan.nama %>">
-                          Hapus
-                        </button>
-
-                      </form>
-
-                    </div>
-                  </td>
-                </tr>
-
-              <% }) %>
-            <% } %>
-
-            <tr id="pelangganNoResult" hidden>
-              <td colspan="4" style="text-align:center;">
-                Pelanggan tidak ditemukan.
-              </td>
-            </tr>
-
-          </tbody>
+          <tbody id="pelangganTableBody"></tbody>
         </table>
+
       </div>
 
     </div>
   </main>
 
-<!-- CUSTOM MODAL BERBASIS CLASSLIST -->
-<div id="modalHapusPelanggan"
-     class="pelanggan-modal-overlay"
-     aria-hidden="true">
+  <!-- MODAL TAMBAH DAN EDIT -->
+  <div id="modalFormPelanggan"
+       class="pelanggan-modal-overlay"
+       aria-hidden="true">
 
-  <div class="pelanggan-modal"
-       role="dialog"
-       aria-modal="true"
-       aria-labelledby="judulModalHapus"
-       aria-describedby="pesanModalHapus">
+    <div class="pelanggan-modal"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="judulModalForm">
 
-    <h2 id="judulModalHapus">Hapus Pelanggan?</h2>
+      <h2 id="judulModalForm">Tambah Pelanggan</h2>
 
-    <p id="pesanModalHapus"></p>
+      <form id="formPelanggan" novalidate>
 
-    <div class="pelanggan-modal-actions">
+        <input type="hidden" id="pelangganId">
 
-      <button type="button"
-              id="batalHapus"
-              class="pelanggan-btn pelanggan-btn-secondary">
-        Batal
-      </button>
+        <div class="pelanggan-form-group">
+          <label for="nama">Nama Pelanggan</label>
 
-      <button type="button"
-              id="konfirmasiHapus"
-              class="pelanggan-btn pelanggan-btn-danger">
-        Ya, Hapus
-      </button>
+          <input type="text"
+                 id="nama"
+                 name="nama"
+                 maxlength="100"
+                 placeholder="Masukkan nama pelanggan"
+                 autocomplete="off"
+                 aria-describedby="feedbackNama"
+                 required>
+
+          <small id="feedbackNama"
+                 class="pelanggan-feedback"
+                 aria-live="polite">
+          </small>
+        </div>
+
+        <div class="pelanggan-form-group">
+          <label for="no_hp">Nomor HP</label>
+
+          <input type="tel"
+                 id="no_hp"
+                 name="no_hp"
+                 maxlength="15"
+                 placeholder="Contoh: 081234567890"
+                 aria-describedby="feedbackHp"
+                 required>
+
+          <small id="feedbackHp"
+                 class="pelanggan-feedback"
+                 aria-live="polite">
+          </small>
+        </div>
+
+        <p id="formError"
+           class="feedback-invalid"
+           role="alert"
+           hidden>
+        </p>
+
+        <div class="pelanggan-modal-actions">
+
+          <button type="button"
+                  id="batalForm"
+                  class="pelanggan-btn pelanggan-btn-secondary">
+            Batal
+          </button>
+
+          <button type="submit"
+                  id="simpanPelanggan"
+                  class="pelanggan-btn pelanggan-btn-primary"
+                  disabled>
+            Simpan
+          </button>
+
+        </div>
+
+      </form>
 
     </div>
-
   </div>
-</div>
+
+  <!-- CUSTOM MODAL HAPUS -->
+  <div id="modalHapusPelanggan"
+       class="pelanggan-modal-overlay"
+       aria-hidden="true">
+
+    <div class="pelanggan-modal"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="judulModalHapus"
+         aria-describedby="pesanModalHapus">
+
+      <h2 id="judulModalHapus">Hapus Pelanggan?</h2>
+
+      <p id="pesanModalHapus"></p>
+
+      <p id="hapusError"
+         class="feedback-invalid"
+         role="alert"
+         hidden>
+      </p>
+
+      <div class="pelanggan-modal-actions">
+
+        <button type="button"
+                id="batalHapus"
+                class="pelanggan-btn pelanggan-btn-secondary">
+          Batal
+        </button>
+
+        <button type="button"
+                id="konfirmasiHapus"
+                class="pelanggan-btn pelanggan-btn-danger">
+          Ya, Hapus
+        </button>
+
+      </div>
+
+    </div>
+  </div>
 
   <%- include('../partials/footer') %>
 
-  <script src="/js/modul-pelanggan.js" defer></script>
+  <script src="/js/modul-pelanggan-api.js" defer></script>
 
 </body>
 </html>

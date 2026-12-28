@@ -1,9 +1,22 @@
 const pool = require('../config/database');
 
-exports.getAllKategori = async () => {
-    const [rows] = await pool.execute(
-        'SELECT id, nama, deskripsi FROM kategori ORDER BY id DESC'
-    );
+exports.getAllKategori = async (q = '') => {
+    let sql = `
+        SELECT id, nama, deskripsi
+        FROM kategori
+    `;
+
+    const params = [];
+
+    if (q) {
+        sql += ' WHERE nama LIKE ? OR deskripsi LIKE ?';
+
+        params.push(`%${q}%`, `%${q}%`);
+    }
+
+    sql += ' ORDER BY id DESC';
+
+    const [rows] = await pool.execute(sql, params);
 
     return rows;
 };

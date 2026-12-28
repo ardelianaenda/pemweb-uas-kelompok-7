@@ -1,8 +1,9 @@
-
 const db = require('../config/database');
 
-// READ semua pesanan
-async function getAll() {
+// READ semua pesanan dan pencarian
+async function getAll(q = '') {
+  const keyword = `%${q}%`;
+
   const [rows] = await db.execute(`
     SELECT
       p.id,
@@ -21,23 +22,46 @@ async function getAll() {
     JOIN menu m ON p.menu_id = m.id
     JOIN pelanggan pl ON p.pelanggan_id = pl.id
     JOIN meja mj ON p.meja_id = mj.id
+    WHERE (
+      ? = ''
+      OR m.nama LIKE ?
+      OR pl.nama LIKE ?
+      OR mj.nomor_meja LIKE ?
+      OR p.status LIKE ?
+    )
     ORDER BY p.id DESC
-  `);
+  `, [
+    q,
+    keyword,
+    keyword,
+    keyword,
+    keyword
+  ]);
 
   return rows;
 }
 
 // READ satu pesanan
 async function getById(id) {
-  const [rows] = await db.execute(
-    'SELECT * FROM pesanan WHERE id = ?',
-    [id]
-  );
+  const [rows] = await db.execute(`
+    SELECT
+      p.*,
+      m.nama AS nama_menu,
+      m.harga,
+      pl.nama AS nama_pelanggan,
+      mj.nomor_meja,
+      (m.harga * p.jumlah) AS subtotal
+    FROM pesanan p
+    JOIN menu m ON p.menu_id = m.id
+    JOIN pelanggan pl ON p.pelanggan_id = pl.id
+    JOIN meja mj ON p.meja_id = mj.id
+    WHERE p.id = ?
+  `, [id]);
 
   return rows[0];
 }
 
-// Dropdown dari anggota 2, 3, dan 4
+// Dropdown menu, pelanggan, dan meja
 async function getOptions() {
   const [menu] = await db.execute(
     'SELECT id, nama, harga, stok FROM menu ORDER BY nama'
@@ -56,41 +80,39 @@ async function getOptions() {
 
 // CREATE
 async function create(data) {
-  const [result] = await db.execute(
-    `INSERT INTO pesanan
+  const [result] = await db.execute(`
+    INSERT INTO pesanan
     (menu_id, pelanggan_id, meja_id, jumlah, status)
-    VALUES (?, ?, ?, ?, ?)`,
-    [
-      data.menu_id,
-      data.pelanggan_id,
-      data.meja_id,
-      data.jumlah,
-      data.status
-    ]
-  );
+    VALUES (?, ?, ?, ?, ?)
+  `, [
+    data.menu_id,
+    data.pelanggan_id,
+    data.meja_id,
+    data.jumlah,
+    data.status
+  ]);
 
   return result;
 }
 
 // UPDATE
 async function update(id, data) {
-  const [result] = await db.execute(
-    `UPDATE pesanan
-     SET menu_id = ?,
-         pelanggan_id = ?,
-         meja_id = ?,
-         jumlah = ?,
-         status = ?
-     WHERE id = ?`,
-    [
-      data.menu_id,
-      data.pelanggan_id,
-      data.meja_id,
-      data.jumlah,
-      data.status,
-      id
-    ]
-  );
+  const [result] = await db.execute(`
+    UPDATE pesanan
+    SET menu_id = ?,
+        pelanggan_id = ?,
+        meja_id = ?,
+        jumlah = ?,
+        status = ?
+    WHERE id = ?
+  `, [
+    data.menu_id,
+    data.pelanggan_id,
+    data.meja_id,
+    data.jumlah,
+    data.status,
+    id
+  ]);
 
   return result;
 }

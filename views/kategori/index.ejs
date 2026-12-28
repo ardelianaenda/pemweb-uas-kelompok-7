@@ -29,10 +29,94 @@
                     placeholder="Cari kategori..."
                 >
 
-                <a href="/kategori/tambah" class="btn-save">
+                <button type="button"
+                    id="kategori-add"
+                    class="btn-save"
+                    aria-controls="kategori-form-panel"
+                    aria-expanded="false">
                     + Tambah Kategori
-                </a>
+                </button>
             </div>
+
+            <section id="kategori-form-panel"
+                class="form-card category-form-card"
+                hidden>
+
+            <h2 id="kategori-form-title">Tambah Kategori</h2>
+
+            <form id="kategori-form"
+                class="category-form"
+                novalidate>
+
+            <div class="form-group">
+
+                <label for="nama">
+                    Nama Kategori
+                    <span class="required">*</span>
+                </label>
+
+                <input type="text"
+                   id="nama"
+                   name="nama"
+                   maxlength="100"
+                   placeholder="Contoh: Makanan Ringan"
+                   aria-describedby="nama-feedback"
+                   required>
+
+                <small id="nama-feedback"
+                   class="validation-message"
+                   aria-live="polite"></small>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="deskripsi">Deskripsi</label>
+
+                <textarea id="deskripsi"
+                      name="deskripsi"
+                      rows="4"
+                      maxlength="500"
+                      placeholder="Tuliskan deskripsi kategori..."
+                      aria-describedby="deskripsi-feedback"></textarea>
+
+                <small id="deskripsi-feedback"
+                   class="validation-message"
+                   aria-live="polite"></small>
+
+                <small>Opsional, maksimal 500 karakter.</small>
+
+            </div>
+
+            <p id="kategori-form-status"
+                role="status"
+                aria-live="polite"></p>
+            <button type="button"
+                id="kategori-detail-retry"
+                class="btn-save"
+                hidden>
+                Coba Lagi
+            </button>
+
+            <div class="category-form-actions">
+
+                <button type="button"
+                    id="kategori-form-cancel"
+                    class="btn-cancel">
+                    Batal
+                </button>
+
+                <button type="submit"
+                    id="kategori-form-submit"
+                    class="btn-save">
+                    Simpan Kategori
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
 
             <% if (typeof successMessage !== 'undefined' && successMessage) { %>
                 <div class="category-success"
@@ -49,7 +133,28 @@
                     <%= errorMessage %>
                 </div>
             <% } %>
+            <div class="kategori-api-status">
+                
+                <span id="kategori-spinner"
+                class="kategori-spinner"
+                hidden>
+                </span>
 
+                <p id="kategori-state"
+                    data-state="idle"
+                    role="status"
+                    aria-live="polite">
+                    Siap memuat data kategori.
+                </p>
+
+                <button type="button"
+                    id="kategori-retry"
+                    class="btn-save"
+                    hidden>
+                    Coba Lagi
+                </button>
+
+            </div>
             <div class="table-card">
                 <div class="table-responsive">
 
@@ -63,59 +168,7 @@
                             </tr>
                         </thead>
 
-                        <tbody id="kategori-tbody">
-
-                            <% if (kategori.length === 0) { %>
-                                <tr>
-                                    <td colspan="4">
-                                        Belum ada kategori menu.
-                                    </td>
-                                </tr>
-                            <% } %>
-
-                           <% kategori.forEach((item, index) => { %>
-                                <tr data-kategori-row>
-                                    <td><%= index + 1 %></td>
-                                    <td><%= item.nama %></td>
-                                    <td><%= item.deskripsi || '-' %></td>
-
-                                    <td>
-                                        <div class="category-action-buttons">
-
-                                            <a
-                                                href="/kategori/edit/<%= item.id %>"
-                                                class="btn-edit"
-                                            >
-                                                Edit
-                                            </a>
-
-                                            <form
-                                                action="/kategori/hapus/<%= item.id %>"
-                                                method="POST"
-                                                class="delete-form"
-                                                data-nama="<%= item.nama %>"
-                                            >
-                                                <button
-                                                    type="button"
-                                                    class="btn-delete"
-                                                    data-kategori-delete
-                                                >
-                                                    Hapus
-                                                </button>
-                                            </form>
-
-                                        </div>
-                                    </td>
-                                </tr>
-                            <% }) %>
-
-                            <tr id="kategori-no-results" hidden>
-                                <td colspan="4">
-                                    Kategori tidak ditemukan.
-                                </td>
-                            </tr>
-
-                        </tbody>
+                        <tbody id="kategori-tbody"></tbody>
                     </table>
 
                 </div>
