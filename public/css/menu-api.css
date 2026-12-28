@@ -1,0 +1,88 @@
+/* UI STATES MENU API */
+
+.menu-api-state {
+  margin: 20px 0;
+  padding: 22px;
+  background: #ffffff;
+  border: 1px solid #e4d6c9;
+  border-radius: 12px;
+  text-align: center;
+  color: #634a37;
+}
+
+.menu-api-state p {
+  margin: 8px 0 15px;
+}
+
+.menu-api-state[data-state="success"] {
+  background: #f0fdf4;
+  border-color: #86efac;
+  color: #15803d;
+}
+
+.menu-api-state[data-state="error"] {
+  background: #fef2f2;
+  border-color: #fca5a5;
+  color: #b91c1c;
+}
+
+.menu-api-state[data-state="empty"] {
+  background: #fff7ed;
+  border-color: #fed7aa;
+  color: #9a3412;
+}
+
+/* LOADING SPINNER */
+
+.menu-spinner {
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  border: 4px solid #e7d8c9;
+  border-top-color: #986c4c;
+  border-radius: 50%;
+  animation: menuSpin 0.8s linear infinite;
+}
+
+@keyframes menuSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* FORM MODAL */
+
+.menu-form-modal {
+  width: min(640px, 92vw);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.menu-form-modal .menu-form {
+  margin-top: 15px;
+}
+
+#menuFormStatus,
+#menuDeleteStatus {
+  color: #b91c1c;
+  overflow-wrap: anywhere;
+}
+
+.menu-page button,
+.menu-modal button {
+  cursor: pointer;
+}
+
+.menu-page button:disabled,
+.menu-modal button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* HIDDEN ELEMENTS */
+
+.menu-page [hidden],
+.menu-modal [hidden],
+.menu-toast[hidden] {
+  display: none !important;
+}
