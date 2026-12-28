@@ -73,13 +73,10 @@ function pilihanAda(options, data) {
   );
 }
 
-// READ
+// READ - Halaman frontend Pesanan
 exports.index = async (req, res) => {
-  const pesanan = await Pesanan.getAll();
-
   res.render('pesanan/index', {
     title: 'Data Pesanan - Sunday Cafe',
-    pesanan,
     pesan: pesan(req)
   });
 };

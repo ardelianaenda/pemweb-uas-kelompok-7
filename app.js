@@ -43,6 +43,7 @@ app.use(
 
 // CRUD Pesanan - Anggota 5
 app.use('/pesanan', pesananRoutes);
+app.use('/api/pesanan', require('./routes/pesananApiRoutes'));
 
 // Dashboard Sunday Cafe
 app.use('/', dashboardRoutes);
