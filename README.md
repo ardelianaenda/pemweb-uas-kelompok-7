@@ -50,161 +50,46 @@ Kelompok 7
 
 6. Buka http://localhost:3000 pada browser.
 
+
 ## 4. Dokumentasi REST API — Milestone 2
 
-### 4.1 Modul Pelanggan
+### Pembagian Modul
 
-- Penanggung jawab: Diandra Maharani
-- NIM: 42530031
-- Branch: `feature/api-pelanggan-dean`
-- Base URL: `/api/pelanggan`
+| Penanggung Jawab | NIM | Base URL |
+|---|---|---|
+| Ardelia Naenda Ahmadi | 42530022 | `/api/kategori` |
+| Ladhisya Izyafa Faiqatuzihni | 42530032 | `/api/menu` |
+| Komang Widya Paramitha | 42530005 | `/api/meja` |
+| Diandra Maharani | 42530031 | `/api/pelanggan` |
+| Sendhy Nabila Pramesty | 42530011 | `/api/pesanan` |
 
-#### Endpoint REST API
+### Endpoint REST API
 
-| Method | Endpoint | Keterangan | Status HTTP |
-|---|---|---|---|
-| GET | `/api/pelanggan` | Mengambil seluruh data pelanggan | 200, 500 |
-| GET | `/api/pelanggan?q=Dhea` | Mencari nama atau nomor HP | 200, 500 |
-| GET | `/api/pelanggan/:id` | Mengambil detail pelanggan | 200, 404, 500 |
-| POST | `/api/pelanggan` | Menambahkan pelanggan | 201, 400, 500 |
-| PUT | `/api/pelanggan/:id` | Memperbarui pelanggan | 200, 400, 404, 500 |
-| DELETE | `/api/pelanggan/:id` | Menghapus pelanggan | 200, 404, 500 |
+Endpoint berikut berlaku untuk setiap Base URL.
 
-#### Contoh Request Body (POST dan PUT)
+| Method | Endpoint | Fungsi |
+|---|---|---|
+| GET | `/api/{modul}` | Mengambil seluruh data |
+| GET | `/api/{modul}?q=keyword` | Mencari data |
+| GET | `/api/{modul}/:id` | Mengambil detail data |
+| POST | `/api/{modul}` | Menambahkan data |
+| PUT | `/api/{modul}/:id` | Memperbarui data |
+| DELETE | `/api/{modul}/:id` | Menghapus data |
+| GET | `/api/pesanan/options` | Mengambil pilihan menu, pelanggan, dan meja |
+
+### Contoh Request Body POST dan PUT
 
 Content-Type: application/json
 
+**Kategori**
 ```json
 {
-  "nama": "Dean Testing",
-  "no_hp": "081234567899"
+  "nama": "Makanan Ringan",
+  "deskripsi": "Makanan pendamping"
 }
 ```
 
-#### Contoh Response GET (200 OK)
-
-```json
-{
-  "sukses": true,
-  "pesan": "Data pelanggan berhasil dimuat.",
-  "total": 0,
-  "data": []
-}
-```
-
-#### Contoh Response POST (201 Created)
-
-```json
-{
-  "sukses": true,
-  "pesan": "Pelanggan berhasil ditambahkan.",
-  "total": 1,
-  "insertId": 7,
-  "data": {
-    "id": 7,
-    "nama": "Dean Testing",
-    "no_hp": "081234567899"
-  }
-}
-```
-
-#### Contoh Response PUT (200 OK)
-
-```json
-{
-  "sukses": true,
-  "pesan": "Pelanggan berhasil diperbarui.",
-  "total": 1,
-  "data": {
-    "id": 7,
-    "nama": "Dean Testing Edit",
-    "no_hp": "081234567888"
-  }
-}
-```
-
-#### Contoh Response DELETE (200 OK)
-
-```json
-{
-  "sukses": true,
-  "pesan": "Pelanggan berhasil dihapus.",
-  "total": 1,
-  "data": {
-    "id": 7
-  }
-}
-```
-
-#### Contoh Response Error (400 Bad Request)
-
-```json
-{
-  "sukses": false,
-  "pesan": "Nama harus 2-100 karakter yang valid dan nomor HP harus diawali 08 dengan panjang 10-15 digit."
-}
-```
-
-#### Contoh Response Error (404 Not Found)
-
-```json
-{
-  "sukses": false,
-  "pesan": "Pelanggan tidak ditemukan."
-}
-```
-
-#### Implementasi Frontend
-
-- Fetch API menggunakan async/await.
-- CRUD dan live search tanpa reload halaman.
-- Lima UI states: Idle, Loading, Success, Empty, dan Error.
-- Tombol Retry ketika request gagal.
-- Custom modal dan toast notification.
-- Event delegation menggunakan closest().
-- Rendering DOM menggunakan DocumentFragment, textContent, dan replaceChildren().
-- Validasi regex secara real-time.
-- Pencegahan double submit.
-- Debounce dan AbortController pada pencarian.
-
-#### Keamanan dan Pengujian
-
-- Parameterized query untuk mencegah SQL Injection.
-- Validasi input pada frontend dan backend.
-- Penggunaan textContent untuk mencegah eksekusi HTML.
-- Pengujian REST API menggunakan Postman.
-- Pengujian Fetch API menggunakan Chrome DevTools pada tab Network (Fetch/XHR).
-
-#### File Implementasi
-
-- `app.js`
-- `models/pelangganModel.js`
-- `controllers/pelangganApiController.js`
-- `routes/pelangganApiRoutes.js`
-- `views/pelanggan/index.ejs`
-- `public/js/modul-pelanggan-api.js`
-- `public/css/pelanggan-api.css`
-
-### 4.2 Modul Menu
-
-- Penanggung jawab: Ladhisya Izyafa Faiqatuzihni
-- NIM: 42530032
-- Branch: `feature/api-menu-disya`
-- Base URL: `/api/menu`
-
-#### Endpoint REST API
-
-| Method | Endpoint | Fungsi | Status Sukses |
-|---|---|---|---|
-| GET | `/api/menu` | Menampilkan daftar menu | 200 |
-| GET | `/api/menu?q=matcha` | Pencarian menu | 200 |
-| GET | `/api/menu/:id` | Menampilkan detail menu | 200 |
-| POST | `/api/menu` | Menambahkan menu | 201 |
-| PUT | `/api/menu/:id` | Memperbarui menu | 200 |
-| DELETE | `/api/menu/:id` | Menghapus menu | 200 |
-
-#### Contoh Request Body POST dan PUT
-
+**Menu**
 ```json
 {
   "nama": "Matcha Latte",
@@ -215,57 +100,82 @@ Content-Type: application/json
 }
 ```
 
-#### Contoh Response JSON
+**Meja**
+```json
+{
+  "nomor_meja": "A1",
+  "kapasitas": 4,
+  "status": "tersedia"
+}
+```
+
+**Pelanggan**
+```json
+{
+  "nama": "Dean Testing",
+  "no_hp": "081234567899"
+}
+```
+
+**Pesanan**
+```json
+{
+  "menu_id": 1,
+  "pelanggan_id": 1,
+  "meja_id": 1,
+  "jumlah": 2,
+  "status": "baru"
+}
+```
+
+### Contoh Response JSON
+
+GET `/api/kategori` — 200 OK
 
 ```json
 {
   "sukses": true,
-  "pesan": "Data menu berhasil dimuat.",
-  "total": 1,
-  "data": [
-    {
-      "id": 7,
-      "nama": "Matcha Latte",
-      "kategori_id": 2,
-      "harga": "22000.00",
-      "stok": 15,
-      "gambar": "/images/matcha-latte.jpg"
-    }
-  ]
+  "pesan": "Data kategori berhasil dimuat.",
+  "total": 0,
+  "data": []
 }
 ```
 
-#### HTTP Status Code
+POST `/api/pesanan` — 400 Bad Request
+
+```json
+{
+  "sukses": false,
+  "pesan": "Data pesanan tidak valid."
+}
+```
+
+### HTTP Status Code
 
 - 200: Permintaan berhasil.
 - 201: Data berhasil ditambahkan.
-- 400: Data input tidak valid.
-- 404: ID tidak valid atau data tidak ditemukan.
-- 409: Menu masih digunakan pada pesanan.
-- 500: Kesalahan internal server.
+- 400: Input tidak valid.
+- 404: Data tidak ditemukan.
+- 409: Konflik relasi data.
+- 500: Kesalahan server.
 
-#### Implementasi Frontend
+### Implementasi Frontend
 
-- Fetch API menggunakan async/await dan try-catch-finally.
-- CRUD dan Live Search tanpa full-page reload.
+- Fetch API menggunakan async/await dan try-catch.
+- CRUD tanpa full-page reload.
 - Idle, Loading, Success, Empty, dan Error State.
-- Tombol Retry dan pencegahan double-submit.
-- Custom Modal, Toast Notification, dan Event Delegation.
-- Validasi Regex secara real-time.
-- Rendering DOM menggunakan DocumentFragment, replaceChildren(), dan textContent.
+- Dynamic DOM rendering, validasi input, dan penanganan error.
 
-#### Keamanan
+## 5. Public REST API
 
-- Prepared Statements menggunakan parameter SQL (?).
-- Validasi input pada frontend dan backend.
-- Penggunaan textContent untuk rendering data dinamis.
-- Respons error tidak membocorkan detail query SQL.
+- API: Open-Meteo
+- URL: https://api.open-meteo.com/v1/forecast
+- Fungsi: Menampilkan informasi cuaca Denpasar pada dashboard Sunday Cafe sebagai informasi pendukung bagi pengunjung.
+- Integrasi: Direct Fetch menggunakan async/await.
+- Penanganan: Loading, error, retry, dan rendering DOM tanpa reload halaman.
 
-#### File Implementasi
+## 6. Pengujian
 
-- `controllers/menuApiController.js`
-- `models/menuModel.js`
-- `routes/menuApiRoutes.js`
-- `public/js/modul-menu-api.js`
-- `public/css/menu-api.css`
-- `views/menu/index.ejs`
+- REST API: Thunder Client atau Postman.
+- Fetch API: Chrome DevTools pada tab Network (Fetch/XHR).
+- Pengujian CRUD, validasi input, UI states, dan penanganan network error.
